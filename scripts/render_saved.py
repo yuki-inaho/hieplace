@@ -41,7 +41,7 @@ def main():
         "status": "rendered_from_saved_measurements", "figure_seed": config["figure_seed"],
         "visualize_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "metrics_sha256": hashlib.sha256((output / "metrics.json").read_bytes()).hexdigest(),
-        "changes": "Separated title/subtitle and removed empty method categories; no input, placement or metric changes."})
+    })
     print("Rebuilt PNG/SVG from saved inputs, poses and metrics.")
 
 

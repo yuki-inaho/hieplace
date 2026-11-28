@@ -72,6 +72,7 @@ alignment_cell_mm = 8.0
 alignment_tolerance_mm = 0.15
 alignment_cost_allowance = 1.01
 direct_milp_board = ""
+milp_ablation_board = "two_modules"
 flat_time_match = true
 flat_batch_iterations = 32
 flat_max_rounds = 1
@@ -90,6 +91,10 @@ flat_max_rounds = 1
                for record in stages["priority_dp"])
     assert stages["mp"]["success"]
     assert stages["mp"]["fixed_relations"] > 0
+    assert stages["mp"]["module_regions"] == stages["mp"]["bounded_cores"] == 2
+    comparison = stages["mp_ablation"]
+    assert comparison["reduced"]["success"] and comparison["full"]["success"]
+    assert comparison["reduced"]["binary_variables"] < comparison["full"]["binary_variables"]
     assert "retained_random_before_polish" not in stages
     assert stages["refinement"]["attempted"] == 64
     assert stages["alignment"]["after"] <= stages["alignment"]["before"]
@@ -106,6 +111,10 @@ flat_max_rounds = 1
     assert dict(hierarchy["stage_costs"])["mp"] == pytest.approx(weighted_hpwl(board, mp))
     assert hierarchy["cost_after"] == pytest.approx(weighted_hpwl(board, final))
     assert hierarchy["cost_after"] < hierarchy["cost_before"]
+    for core, (lower, upper) in stages["module_limits"]["core_bounds"].items():
+        index = next(i for i, comp in enumerate(board["components"]) if comp["ref"] == core)
+        assert np.all((mp[index, :2] >= np.asarray(lower) - 1e-7)
+                      & (mp[index, :2] <= np.asarray(upper) + 1e-7))
 
     json_path = output / "metrics.json"
     rows = json.loads(json_path.read_text(encoding="utf-8"))
@@ -130,3 +139,12 @@ flat_max_rounds = 1
     invalid = _cli(tmp_path, "verify", "--results", "results", check=False)
     assert invalid.returncode == 1
     assert "saved result verification failed" in invalid.stderr
+    for corrupted, diagnostic in (
+        ([], "nonempty row list"),
+        (rows[:-1], "coverage"),
+        (rows + rows[1:2], "duplicate board/seed/method"),
+    ):
+        json_path.write_text(json.dumps(corrupted), encoding="utf-8")
+        invalid = _cli(tmp_path, "verify", "--results", "results", check=False)
+        assert invalid.returncode == 1
+        assert diagnostic in invalid.stderr

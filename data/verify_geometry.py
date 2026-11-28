@@ -58,12 +58,14 @@ def geometry_audit(board: dict) -> dict:
 
 def oracle_check(board: dict, path: Path, interpreter: str) -> dict:
     program = '''import pcbnew,json,sys
-b=pcbnew.LoadBoard(sys.argv[1]);records=[]
+b=pcbnew.LoadBoard(sys.argv[1]);records=[];locked=[]
 for f in b.GetFootprints():
+ if f.IsLocked():
+  locked.append([f.GetReference(),pcbnew.ToMM(f.GetPosition().x),pcbnew.ToMM(f.GetPosition().y)])
  for p in f.Pads():
   if p.GetNetname():
    records.append([f.GetReference(),p.GetNumber(),p.GetNetname(),pcbnew.ToMM(p.GetPosition().x),pcbnew.ToMM(p.GetPosition().y)])
-print(json.dumps({"version":pcbnew.GetBuildVersion(),"pins":records}))
+print(json.dumps({"version":pcbnew.GetBuildVersion(),"pins":records,"locked":locked}))
 '''
     result = subprocess.run([interpreter, "-c", program, str(path)], check=True, capture_output=True, text=True)
     oracle = json.loads(result.stdout)
@@ -86,8 +88,17 @@ print(json.dumps({"version":pcbnew.GetBuildVersion(),"pins":records}))
     maximum = max(errors, default=0.0)
     if maximum > 1e-6:
         raise AssertionError(f"Pin coordinate mismatch: {maximum} mm")
+    imported_locks = []
+    for component in board["components"]:
+        ref = "" if component["ref"].startswith("ANONYMOUS_PAD_") else component["ref"]
+        if any(ref == name and math.dist(component["source_anchor"], (x, y)) <= 1e-6
+               for name, x, y in oracle["locked"]):
+            if not component["fixed"]:
+                raise AssertionError(f"KiCad-locked footprint imported as movable: {component['ref']}")
+            imported_locks.append(component["ref"])
     return {"board": board["name"], "pins_checked": len(errors),
-            "max_position_error_mm": maximum, "oracle": "KiCad pcbnew " + oracle["version"]}
+            "max_position_error_mm": maximum, "locks_checked": len(imported_locks),
+            "locked_refs": sorted(imported_locks), "oracle": "KiCad pcbnew " + oracle["version"]}
 
 
 def main() -> None:

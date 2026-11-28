@@ -63,6 +63,8 @@ def export_board(
     rows = _validated_poses(board, poses)
     if "coordinate_origin_raw" not in board.get("source", {}):
         raise ValueError("KiCad export requires imported board source metadata")
+    if board["source"].get("outline_model") == "bounding-box-only":
+        raise ValueError("Re-import the source PCB to check its actual Edge.Cuts before export")
     source_hash = hashlib.sha256(source.read_bytes()).hexdigest()
     if source_hash != board["source"].get("sha256"):
         raise ValueError("Source PCB SHA-256 checksum differs from the imported board")
@@ -99,7 +101,8 @@ def export_board(
 def _footprint_snapshot(footprint: Any, pcbnew: Any) -> dict:
     position = footprint.GetPosition()
     return {"anchor": [pcbnew.ToMM(position.x), pcbnew.ToMM(position.y)],
-            "angle": footprint.GetOrientationDegrees(), "layer": footprint.GetLayerName()}
+            "angle": footprint.GetOrientationDegrees(), "layer": footprint.GetLayerName(),
+            "locked": footprint.IsLocked()}
 
 
 def _match_footprints(board: dict, footprints: list, pcbnew: Any) -> dict[int, Any]:
@@ -136,12 +139,15 @@ def _verify_saved(job: dict, output_board: Any, originals: dict, target_ids: dic
     saved = {f.m_Uuid.AsString(): f for f in output_board.GetFootprints()}
     if saved.keys() != originals.keys():
         raise ValueError("Export changed footprint identities or population")
-    fixed_ids = {target_ids[i] for i, c in enumerate(board["components"]) if c["fixed"]}
+    fixed_ids = {target_ids[i] for i, c in enumerate(board["components"])
+                 if c["fixed"] or originals[target_ids[i]]["locked"]}
     preserved = fixed_ids | (originals.keys() - set(target_ids.values()))
     for identity, footprint in saved.items():
         snapshot = _footprint_snapshot(footprint, pcbnew)
         if snapshot["layer"] != originals[identity]["layer"]:
             raise ValueError("Export changed a footprint's side")
+        if snapshot["locked"] != originals[identity]["locked"]:
+            raise ValueError("Export changed a footprint's lock state")
         if identity in preserved and snapshot != originals[identity]:
             raise ValueError("Export moved a fixed or non-target footprint")
     tracks, zones = len(list(output_board.GetTracks())), len(list(output_board.Zones()))
@@ -192,6 +198,11 @@ def _apply_with_pcbnew(job: dict) -> dict:
     originals = {f.m_Uuid.AsString(): _footprint_snapshot(f, pcbnew) for f in footprints}
     matches = _match_footprints(board, footprints, pcbnew)
     target_ids = {i: f.m_Uuid.AsString() for i, f in matches.items()}
+    for i, footprint in matches.items():
+        component = board["components"][i]
+        source_pose = [component["x"], component["y"], component["rotation"]]
+        if footprint.IsLocked() and math.dist(poses[i], source_pose) > 1e-8:
+            raise ValueError(f"Cannot move KiCad-locked footprint {component['ref']}; re-import the board")
     tracks, zones = list(native.GetTracks()), list(native.Zones())
     via_count = sum(isinstance(item, pcbnew.PCB_VIA) for item in tracks)
     for item in tracks + zones:
@@ -201,7 +212,7 @@ def _apply_with_pcbnew(job: dict) -> dict:
     ox, oy = board["source"]["coordinate_origin_raw"]
     moved = []
     for index, component in enumerate(board["components"]):
-        if component["fixed"]:
+        if component["fixed"] or matches[index].IsLocked():
             continue
         x, y, q = poses[index]
         ax, ay = component["source_anchor"]

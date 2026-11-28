@@ -2,6 +2,5 @@
   "status": "rendered_from_saved_measurements",
   "figure_seed": 11,
   "visualize_sha256": "da0826b9bd1354a476057d9d475b86d08968696f09a74f184dfa52ea0a60e12a",
-  "metrics_sha256": "090d36172886dca0e2b8f37d24e1ef1fbfea9d3118d23544d38cbd86208aef86",
-  "changes": "Separated title/subtitle and removed empty method categories; no input, placement or metric changes."
+  "metrics_sha256": "a511c73fa83077320b5ffad5c605dc40923d273416027dab809d2adfe69752a7"
 }

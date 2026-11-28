@@ -23,7 +23,7 @@ just verify
 just replay
 ```
 
-`just benchmark` は [experiments.toml](../experiments.toml) に従って3基板を各5試行し、`results/` を更新します。保存済み結果を持つ展開先では、別のディレクトリへ出力できます。短い動作確認には合成基板1件を指定します。
+`just benchmark` は [experiments.toml](../experiments.toml) に従って実基板2件と合成基板2件を各5試行し、`results/` を更新します。2コアの合成基板では、同じ合法シード・許容領域・制限時間で、MILP の分離方向の固定だけを切り替えます。比較値は各試行の `stages.mp_ablation` と HTML 報告書に保存します。短い動作確認には合成基板1件を別のディレクトリに出力できます。
 
 ```sh
 uv run --locked hieplace benchmark --config experiments.toml --boards synthetic_core_27 --seeds 11 --out smoke_results

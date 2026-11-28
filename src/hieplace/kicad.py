@@ -9,8 +9,9 @@ are quarter turns relative to their imported orientation.
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 import hashlib
+from itertools import combinations, pairwise
 import math
 from pathlib import Path
 import re
@@ -123,6 +124,77 @@ def _bounds(points: list[tuple[float, float]]) -> tuple[float, float, float, flo
     return min(xs), min(ys), max(xs), max(ys)
 
 
+def _outline_geometry(edges: list) -> tuple:
+    """Return world bounds and rectangles outside closed, orthogonal Edge.Cuts."""
+    segments = []
+    for shape in edges:
+        kind = shape[0]
+        if kind == "gr_line":
+            points = [_xy(shape, "start"), _xy(shape, "end")]
+        elif kind == "gr_rect":
+            (x1, y1), (x2, y2) = (_xy(shape, key) for key in ("start", "end"))
+            points = [(x1, y1), (x1, y2), (x2, y2), (x2, y1), (x1, y1)]
+        elif kind == "gr_poly":
+            if any(vertex[0] != "xy" for vertex in _first(shape, "pts", [])[1:]):
+                raise ValueError("Unsupported curved Edge.Cuts polygon")
+            points = _shape_points(shape)
+            if len(points) < 4:
+                raise ValueError("Edge.Cuts polygon needs at least four vertices")
+            if points[-1] != points[0]:
+                points.append(points[0])
+        else:
+            raise ValueError(f"Unsupported Edge.Cuts shape: {kind}; use closed orthogonal outlines")
+        segments.extend(pairwise(points))
+    endpoints = Counter(point for segment in segments for point in segment)
+    if not endpoints or any(degree != 2 for degree in endpoints.values()):
+        raise ValueError("Edge.Cuts must consist of closed, non-touching contours")
+    if any(not all(math.isfinite(c) for c in point) for point in endpoints):
+        raise ValueError("Edge.Cuts coordinates must be finite")
+    if any(sum(a == b for a, b in zip(*segment)) != 1 for segment in segments):
+        raise ValueError("Edge.Cuts segments must be nonzero and axis-aligned")
+    boxes = [_bounds(list(segment)) for segment in segments]
+    for (seg1, a), (seg2, b) in combinations(zip(segments, boxes), 2):
+        dx = min(a[2], b[2]) - max(a[0], b[0])
+        dy = min(a[3], b[3]) - max(a[1], b[1])
+        if dx >= 0 and dy >= 0 and (dx > 0 or dy > 0 or set(seg1).isdisjoint(seg2)):
+            raise ValueError("Edge.Cuts contours intersect or overlap")
+    xmin, ymin, xmax, ymax = _bounds(list(endpoints))
+    xs = sorted({x for x, _ in endpoints})
+    outside = []
+    for left, right in pairwise(xs):
+        # Each slab intersects only horizontal sides. Even/odd parity also covers holes.
+        boundaries = sorted(y1 for x1, y1, x2, y2 in boxes
+                            if y1 == y2 and x1 <= left < right <= x2)
+        if len(boundaries) % 2:
+            raise ValueError("Edge.Cuts contour has an odd number of crossings")
+        for low, high in zip([ymin, *boundaries[1::2]], [*boundaries[::2], ymax]):
+            if high > low:
+                outside.append([(left + right) / 2 - xmin, ymax - (low + high) / 2,
+                                right - left, high - low])
+    return (xmin, ymin, xmax, ymax), outside
+
+
+def _footprint_keepouts(tree: list, xmin: float, ymax: float) -> list[list[float]]:
+    """Conservatively bound footprint prohibition areas on both board sides."""
+    rectangles = []
+    for zone in _children(tree, "zone"):
+        keepout = _first(zone, "keepout", [])
+        if _first(keepout, "footprints") != ["footprints", "not_allowed"]:
+            continue
+        polygons = _children(zone, "polygon")
+        if not polygons:
+            raise ValueError("Footprint keepout has no polygon")
+        for polygon in polygons:
+            vertices = _first(polygon, "pts", [])[1:]
+            if not all(p[0] == "xy" for p in vertices):
+                raise ValueError("Unsupported curved footprint keepout")
+            x1, y1, x2, y2 = _bounds(_shape_points(polygon))
+            if not all(map(math.isfinite, (x1, y1, x2, y2))) or x1 >= x2 or y1 >= y2:
+                raise ValueError("Footprint keepout has invalid bounds")
+            rectangles.append([(x1 + x2) / 2 - xmin, ymax - (y1 + y2) / 2, x2 - x1, y2 - y1])
+    return rectangles
+
+
 def _transform(x: float, y: float, ox: float, oy: float, angle: float) -> tuple[float, float]:
     """Transform local coordinates into KiCad's down-positive world frame."""
     a = math.radians(angle)
@@ -194,10 +266,8 @@ def load_board(
              and _first(node, "layer", [None, ""])[1] == "Edge.Cuts"]
     if not edges:
         raise ValueError("Board has no Edge.Cuts outline")
-    edge_points = [point for shape in edges for point in _shape_points(shape)]
-    xmin, ymin, xmax, ymax = _bounds(edge_points)
-    if xmax <= xmin or ymax <= ymin:
-        raise ValueError("Edge.Cuts outline has non-positive area")
+    (xmin, ymin, xmax, ymax), cutouts = _outline_geometry(edges)
+    keepouts = _footprint_keepouts(tree, xmin, ymax)
     net_names = {str(n[1]): str(n[2]) for n in _children(tree, "net") if len(n) > 2}
     components = []
     pins: dict[str, list[list[float | int]]] = defaultdict(list)
@@ -210,6 +280,12 @@ def load_board(
     anonymous_count = 0
     for fp in _children(tree, "footprint") + _children(tree, "module"):
         ref = _reference(fp)
+        if any(_first(shape, "layer") == ["layer", "Edge.Cuts"]
+               for shape in fp if isinstance(shape, list) and shape):
+            raise ValueError(f"Unsupported footprint Edge.Cuts in {ref}; use board-level outlines")
+        if any(_first(_first(zone, "keepout", []), "footprints") == ["footprints", "not_allowed"]
+               for zone in _children(fp, "zone")):
+            raise ValueError(f"Unsupported footprint-local placement keepout in {ref}")
         pads = _children(fp, "pad")
         for pad in pads:
             net = _first(pad, "net")
@@ -239,7 +315,9 @@ def load_board(
             raise ValueError(f"Footprint {ref} has degenerate placement geometry")
         kind = ("connector" if re.match(r"^(?:J|P|CN)\d", ref)
                 else "passive" if re.match(r"^(?:R|C|L|FB)\d", ref) else "other")
-        fixed = anonymous or kind == "connector" or bool(re.match(r"^(?:H|MH|TP|FID)\d", ref)) or "locked" in fp
+        locked = _first(fp, "locked")
+        fixed = (anonymous or kind == "connector" or bool(re.match(r"^(?:H|MH|TP|FID)\d", ref))
+                 or "locked" in fp or locked in (["locked"], ["locked", "yes"]))
         if clip_fixed_overhang and fixed and kind == "connector" and (x1 < xmin or y1 < ymin or x2 > xmax or y2 > ymax):
             original_rect = [(x1 + x2) / 2 - xmin, ymax - (y1 + y2) / 2, x2 - x1, y2 - y1]
             x1, y1, x2, y2 = max(x1, xmin), max(y1, ymin), min(x2, xmax), min(y2, ymax)
@@ -290,12 +368,14 @@ def load_board(
     return {
         "schema_version": 1, "name": name or path.stem,
         "width": xmax - xmin, "height": ymax - ymin,
-        "components": components, "nets": nets, "obstacles": [],
+        "components": components, "nets": nets, "obstacles": cutouts + keepouts,
         "outline": [[0.0, 0.0], [xmax - xmin, 0.0], [xmax - xmin, ymax - ymin], [0.0, ymax - ymin]],
         "source": {
             "file": path.name, "sha256": hashlib.sha256(raw).hexdigest(),
             "format": "KiCad", "coordinate_origin_raw": [xmin, ymax],
-            "outline_model": "exact-rectangle" if exact_rectangle else "bounding-box-only",
+            "outline_model": "exact-rectangle" if exact_rectangle else "orthogonal-with-obstacles",
+            "outline_obstacles": len(cutouts),
+            "footprint_keepouts": len(keepouts),
             "edge_graphics": len(edges), "excluded_footprints": excluded,
             "excluded_dnp": excluded_dnp,
             "clipped_fixed_occupancy": clipped,

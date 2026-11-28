@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from hieplace.placement import (
+    align_components,
     knapsack_select,
     optimize,
     random_legal,
@@ -107,3 +108,17 @@ def test_impossible_fixed_placement_reports_failure():
     board['components'][0]['x'] = -3.
     with pytest.raises(ValueError, match='fixed|固定'):
         random_legal(board, seed=1, clearance=0.1)
+
+
+def test_alignment_does_not_improve_by_leaving_the_cell():
+    board = make_synthetic()
+    board["components"] = [
+        {**board["components"][3], "ref": f"R{i}", "x": x, "y": y,
+         "width": .5, "height": .5, "fixed": i != 0}
+        for i, (x, y) in enumerate(((7.8, 3.), (8.2, 2.), (6., 5.)))
+    ]
+    board["nets"] = []
+    board["obstacles"] = []
+    aligned, stage = align_components(board, human_poses(board), clearance=0.)
+    assert stage["before"] == 1 and stage["after"] == 0
+    assert aligned[0].tolist() == [6., 3., 0.]

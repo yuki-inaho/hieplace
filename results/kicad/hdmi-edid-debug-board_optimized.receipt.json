@@ -1,13 +1,13 @@
 {
   "footprints_retained": 110,
-  "fixed_footprints_preserved": 20,
+  "fixed_footprints_preserved": 24,
   "non_target_footprints_preserved": 6,
   "tracks_after": 0,
   "zones_after": 0,
   "pins_verified": 401,
-  "max_pin_error_mm": 1.4142135688511409e-06,
+  "max_pin_error_mm": 1.2531411345798447e-06,
   "format": "KiCad placement-only; routing removed",
-  "pcbnew_version": "9.0.2+dfsg-1",
+  "pcbnew_version": "9.0.9-9.0.9~ubuntu24.04.1",
   "moved_refs": [
     "R11",
     "R5",
@@ -34,7 +34,6 @@
     "C17",
     "FB1",
     "C2",
-    "D2",
     "R18",
     "U2",
     "D1",
@@ -43,7 +42,6 @@
     "U6",
     "C22",
     "D8",
-    "D19",
     "L1",
     "D9",
     "D16",
@@ -59,7 +57,6 @@
     "R17",
     "FB2",
     "C18",
-    "D11",
     "D14",
     "C27",
     "R26",
@@ -89,7 +86,6 @@
     "C7",
     "L2",
     "C6",
-    "D18",
     "C25",
     "D5",
     "FB4"
@@ -103,7 +99,7 @@
     "Non-target/DNP footprints and their pads remain at original positions"
   ],
   "source_sha256": "bb547fe1a4ecd7b1a2a3e0a288007219390a17e383a9c659b1bd293997ac3194",
-  "output_sha256": "c4d0b1b8ac93f159c1a2740591453c86c8d69bb260198afc36ab4fbb23295941",
-  "output": "<workspace>/results/kicad/hdmi-edid-debug-board_optimized.kicad_pcb",
+  "output_sha256": "6a930b32f878a7d6de73c6e1ed30793c59716ad46999eb74f41f75ba4f4092cf",
+  "output": "kicad/hdmi-edid-debug-board_optimized.kicad_pcb",
   "source_unchanged": true
 }

@@ -8,7 +8,7 @@
       "front": 100,
       "back": 4
     },
-    "fixed_count": 20,
+    "fixed_count": 24,
     "width_mm": 55.0,
     "height_mm": 45.0,
     "density_by_side": {
@@ -250,7 +250,7 @@
       "front": 68,
       "back": 15
     },
-    "fixed_count": 20,
+    "fixed_count": 22,
     "width_mm": 33.02000000000001,
     "height_mm": 20.319999999999993,
     "density_by_side": {

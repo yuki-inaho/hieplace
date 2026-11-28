@@ -18,7 +18,7 @@ from scipy.sparse import coo_matrix
 
 from .backend import refine
 from .connectivity import priority_crossings
-from .model import (candidate_legal, extents, human_poses, is_legal,
+from .model import (candidate_legal, extents, human_poses, is_legal, pin_positions,
                     rotate_offset, validate_board, weighted_hpwl)
 
 
@@ -110,7 +110,7 @@ def component_groups(board: dict, max_members: int = 4) -> list[list[int]]:
 
 def _modules(board: dict) -> tuple[list[int], np.ndarray]:
     comps = board["components"]
-    cores = [i for i, c in enumerate(comps) if c["kind"] == "core" and not c["fixed"]]
+    cores = [i for i, c in enumerate(comps) if c["kind"] == "core"]
     if not cores:
         movable = [i for i, c in enumerate(comps) if not c["fixed"]]
         if not movable:
@@ -136,7 +136,8 @@ def _modules(board: dict) -> tuple[list[int], np.ndarray]:
 
 
 def relaxed_module_centers(initial: np.ndarray, radii: np.ndarray, weights: np.ndarray,
-                           width: float, height: float, seed: int = 0) -> tuple[np.ndarray, dict]:
+                           width: float, height: float, seed: int = 0, *,
+                           fixed_modules: set[int] | None = None) -> tuple[np.ndarray, dict]:
     """Dimensionless Eq. (13) variant; singularities regularized explicitly.
 
     The original equation mixes length powers. We normalize by board diagonal
@@ -148,8 +149,10 @@ def relaxed_module_centers(initial: np.ndarray, radii: np.ndarray, weights: np.n
         return initial.copy(), {"success": True, "iterations": 0, "message": "no modules"}
     scale = math.hypot(width, height)
     r = np.minimum(radii / scale, min(width, height) / (2 * scale) * .95)
-    bounds = [(r[i], width / scale - r[i]) if j == 0
-              else (r[i], height / scale - r[i]) for i in range(len(r)) for j in range(2)]
+    fixed_modules = fixed_modules or set()
+    bounds = [(initial[i, j] / scale,) * 2 if i in fixed_modules
+              else (r[i], size / scale - r[i])
+              for i in range(len(r)) for j, size in enumerate((width, height))]
     rng = np.random.default_rng(seed)
     x0 = initial / scale + rng.normal(0, .002, initial.shape)
     x0 = np.clip(x0.ravel(), [b[0] for b in bounds], [b[1] for b in bounds])
@@ -170,9 +173,11 @@ def relaxed_module_centers(initial: np.ndarray, radii: np.ndarray, weights: np.n
 
     result = minimize(objective, x0, method="SLSQP", bounds=bounds,
                       options={"maxiter": 150, "ftol": 1e-9})
-    xy = result.x.reshape(-1, 2) * scale
-    return xy, {"success": bool(result.success), "iterations": int(result.nit),
-                "message": str(result.message), "objective": float(result.fun),
+    success = bool(result.success) and np.isfinite(result.x).all() and np.isfinite(result.fun)
+    selected = result.x if success else x0
+    xy = selected.reshape(-1, 2) * scale
+    return xy, {"success": bool(success), "iterations": int(getattr(result, "nit", 0)),
+                "message": str(result.message), "objective": float(objective(selected)),
                 "dimensionless": True, "repulsion_scale": 1.0}
 
 
@@ -235,6 +240,23 @@ def _place_near(board: dict, poses: np.ndarray, i: int, placed: list[int],
     return True
 
 
+def _priority_target(core_xy, core_size, comp, side, tangent, clearance, extra_depth=0.):
+    normal_axis = 1 - side % 2
+    depth = comp["height" if normal_axis else "width"]
+    offset = np.empty(2)
+    offset[normal_axis] = (1 if side < 2 else -1) * (
+        core_size[normal_axis] / 2 + clearance + depth / 2 + extra_depth)
+    offset[1 - normal_axis] = tangent
+    return core_xy + offset
+
+
+def _priority_value(poses, nets, index, target, span, perimeter):
+    trial = poses.copy()
+    trial[index] = (*target, 0)
+    hpwl = sum(float(np.ptp(pin_positions(net, trial), axis=0).sum()) for net in nets)
+    return span * (1 - hpwl / perimeter)
+
+
 def hierarchical_seed(board: dict, initial: np.ndarray, clearance: float, seed: int) -> tuple:
     """Place cores, perimeter-priority rows, then connected same-size groups."""
     comps = board["components"]
@@ -242,8 +264,9 @@ def hierarchical_seed(board: dict, initial: np.ndarray, clearance: float, seed: 
     cores, module_ids = _modules(board)
     groups = component_groups(board)
     fixed = [i for i, c in enumerate(comps) if c["fixed"]]
-    centers = np.array([np.mean(initial[np.flatnonzero(module_ids == k), :2], axis=0)
-                        for k in range(len(cores))])
+    centers = np.array([initial[core, :2] if core in fixed else
+                        np.mean(initial[np.flatnonzero(module_ids == k), :2], axis=0)
+                        for k, core in enumerate(cores)])
     radii = np.array([.55 * math.sqrt(sum(c["width"] * c["height"]
                                         for i, c in enumerate(comps) if module_ids[i] == k))
                       for k in range(len(cores))])
@@ -254,28 +277,38 @@ def hierarchical_seed(board: dict, initial: np.ndarray, clearance: float, seed: 
             for b in mids:
                 if a != b:
                     weights[a, b] += net["weight"]
-    centers, relaxation = relaxed_module_centers(centers, radii, weights,
-                                                 board["width"], board["height"], seed)
+    centers, relaxation = relaxed_module_centers(
+        centers, radii, weights, board["width"], board["height"], seed,
+        fixed_modules={k for k, core in enumerate(cores) if core in fixed},
+    )
     placed = fixed.copy()
     protected = set(fixed + cores)
     cohesive, priority_pairs, dp_records = [], [], []
+    rows = {}
     for k, core in enumerate(cores):
+        if core in fixed:
+            continue
         if not _place_near(board, poses, core, placed, centers[k], clearance, allow_rotation=False):
             raise ValueError("hierarchical core packing failed")
         placed.append(core)
     for k, core in enumerate(cores):
-        cw, ch = comps[core]["width"], comps[core]["height"]
+        cw, ch = extents(board, poses)[core]
         attachments = {}
+        priority_nets = {}
         for net in board["nets"]:
             if not net.get("priority"):
                 continue
             corepins = [p for p in net["pins"] if p[0] == core]
             if not corepins:
                 continue
-            anchor = np.mean([p[1:] for p in corepins], axis=0)
-            for i, _, _ in net["pins"]:
-                if i not in protected and i not in placed:
+            anchor = np.mean([rotate_offset(*p[1:], poses[core, 2]) for p in corepins], axis=0)
+            for i in sorted({p[0] for p in net["pins"]}):
+                if (i not in protected and i not in placed and module_ids[i] == k
+                        and comps[i]["side"] == comps[core]["side"]):
                     attachments.setdefault(i, []).append(anchor)
+                    priority_nets.setdefault(i, []).append({
+                        **net, "pins": [p for p in net["pins"] if p[0] in (core, i)],
+                    })
         sides = {s: [] for s in range(4)}
         for i, pins in attachments.items():
             dx, dy = np.mean(pins, axis=0)
@@ -290,30 +323,39 @@ def hierarchical_seed(board: dict, initial: np.ndarray, clearance: float, seed: 
             items.sort(key=lambda item: (item[1], item[0]))
             length = ch if side % 2 else cw
             # Side-specific 0.1 mm discretization avoids overfilling the physical perimeter.
-            spans = [comps[i]["height" if side % 2 else "width"] + clearance for i, _ in items]
-            values = [max(.01, span * (1 - abs(tangent) / max(2 * (cw + ch), 1e-6)))
-                      for span, (_, tangent) in zip(spans, items)]
+            gap = clearance + 1e-5
+            spans = [comps[i]["height" if side % 2 else "width"] + gap for i, _ in items]
+            values = [_priority_value(
+                poses, priority_nets[i], i,
+                _priority_target(poses[core, :2], (cw, ch), comps[i], side,
+                                 np.clip(tangent, -(length - span) / 2, (length - span) / 2)
+                                 if span <= length else 0., gap),
+                span, 2 * (cw + ch),
+            ) for span, (i, tangent) in zip(spans, items)]
             chosen = set(knapsack_select([max(1, math.ceil(x * 10)) for x in spans],
                                          values, max(0, math.floor(length * 10))))
-            dp_records.append({"core": comps[core]["ref"], "side": side,
-                               "candidates": len(items), "first_row": len(chosen)})
+            record = {"core": comps[core]["ref"], "side": side, "candidates": len(items),
+                      "first_row": len(chosen), "first_row_realized": 0, "deferred": 0}
+            dp_records.append(record)
+            first_depth = max((comps[items[j][0]]["width" if side % 2 else "height"] + gap
+                               for j in chosen), default=0.)
             for row in (0, 1):
                 row_items = [(j, pair) for j, pair in enumerate(items) if (j in chosen) == (row == 0)]
                 cursor = -sum(spans[j] for j, _ in row_items) / 2
                 for j, (i, _) in row_items:
                     tangential = cursor + spans[j] / 2
                     cursor += spans[j]
-                    w, h = comps[i]["width"], comps[i]["height"]
-                    if side in (0, 2):
-                        target = poses[core, :2] + [tangential, (1 if side == 0 else -1)
-                                                  * (ch / 2 + (row + .5) * h + (row + 1) * clearance)]
-                    else:
-                        target = poses[core, :2] + [(1 if side == 1 else -1)
-                                                  * (cw / 2 + (row + .5) * w + (row + 1) * clearance), tangential]
-                    if _place_near(board, poses, i, placed, target, clearance, allow_rotation=False):
+                    target = _priority_target(poses[core, :2], (cw, ch), comps[i], side,
+                                              tangential, gap, row * first_depth)
+                    poses[i] = (*target, 0)
+                    if candidate_legal(board, poses, i, placed, clearance):
                         placed.append(i)
                         protected.add(i)
                         priority_pairs.append((core, i))
+                        rows[i] = (core, side, row)
+                        record["first_row_realized"] += int(row == 0)
+                    else:
+                        record["deferred"] += 1
     # Place groups as row/column patterns; split only when no pattern is feasible.
     for group in sorted(groups, key=lambda g: -sum(comps[i]["width"] * comps[i]["height"] for i in g)):
         group = [i for i in group if i not in placed]
@@ -347,15 +389,17 @@ def hierarchical_seed(board: dict, initial: np.ndarray, clearance: float, seed: 
                                np.array([board["width"] / 2, board["height"] / 2]), clearance):
                 raise ValueError("remaining component packing failed")
             placed.append(i)
-    poses, ordering = reorder_priority(board, poses, [i for _, i in priority_pairs], clearance)
+    poses, ordering = reorder_priority(board, poses, list(rows), clearance, rows=rows)
     return poses, {"cores": cores, "module_ids": module_ids.tolist(),
+                   "module_centers": centers.tolist(), "module_radii": radii.tolist(),
                    "groups": groups, "cohesive": cohesive,
                    "priority_pairs": priority_pairs, "protected": sorted(protected),
                    "dp": dp_records, "reordering": ordering, "relaxation": relaxation}
 
 
 def reorder_priority(board: dict, initial: np.ndarray, indices: list[int],
-                     clearance: float = 0., max_passes: int = 3) -> tuple[np.ndarray, dict]:
+                     clearance: float = 0., max_passes: int = 3, *,
+                     rows: dict | None = None) -> tuple[np.ndarray, dict]:
     """Algorithm-1-style swaps ranked by (crossings, HPWL), including zero crossings.
 
     Apply to the realized DP placement, since heterogeneous public footprints do
@@ -372,7 +416,8 @@ def reorder_priority(board: dict, initial: np.ndarray, indices: list[int],
         changed = False
         for index, i in enumerate(candidates):
             for j in candidates[index + 1:]:
-                if (board["components"][i]["side"] != board["components"][j]["side"]
+                if ((rows is not None and rows[i] != rows[j])
+                        or board["components"][i]["side"] != board["components"][j]["side"]
                         or not np.allclose(sizes[i], sizes[j], rtol=0, atol=1e-9)):
                     continue
                 old = poses[[i, j]].copy()
@@ -435,11 +480,58 @@ class _LinearModel:
                     options={"time_limit": float(seconds), "mip_rel_gap": float(relative_gap), "presolve": True})
 
 
+@dataclass
+class _ModuleLimits:
+    regions: list[tuple[np.ndarray, np.ndarray]]
+    module_ids: list[int]
+    core_bounds: dict[int, tuple[np.ndarray, np.ndarray]]
+
+    def contains(self, board, poses, clearance) -> bool:
+        sizes = extents(board, poses)
+        for i, component in enumerate(board["components"]):
+            if component["fixed"]:
+                continue
+            low, high = self.regions[self.module_ids[i]]
+            padding = sizes[i] / 2 + clearance
+            if (np.any(poses[i, :2] - padding < low - 1e-7)
+                    or np.any(poses[i, :2] + padding > high + 1e-7)):
+                return False
+        return all(np.all((low - 1e-7 <= poses[i, :2]) & (poses[i, :2] <= high + 1e-7))
+                   for i, (low, high) in self.core_bounds.items())
+
+
+def _module_limits(board, poses, hierarchy, clearance, core_travel):
+    """Bound MP by relaxed regions enlarged just enough to include the legal seed."""
+    cores = hierarchy.get("cores", [])
+    if len(cores) < 2:
+        return None
+    extent = np.array([board["width"], board["height"]])
+    sizes = extents(board, poses)
+    module_ids = hierarchy["module_ids"]
+    regions, core_bounds = [], {}
+    for k, (core, xy, radius) in enumerate(zip(cores, hierarchy["module_centers"],
+                                              hierarchy["module_radii"])):
+        xy = np.asarray(xy)
+        members = [i for i, mod in enumerate(module_ids) if mod == k and not board["components"][i]["fixed"]]
+        lower, upper = xy - radius, xy + radius
+        if members:
+            padding = sizes[members] / 2 + clearance + 1e-5
+            lower = np.minimum(lower, (poses[members, :2] - padding).min(axis=0))
+            upper = np.maximum(upper, (poses[members, :2] + padding).max(axis=0))
+        regions.append((np.maximum(lower, 0), np.minimum(upper, extent)))
+        if not board["components"][core]["fixed"]:
+            core_bounds[core] = (
+                np.maximum(np.minimum(xy - core_travel, poses[core, :2]), 0),
+                np.minimum(np.maximum(xy + core_travel, poses[core, :2]), extent),
+            )
+    return _ModuleLimits(regions, module_ids, core_bounds)
+
+
 def solve_hpwl(board: dict, initial: np.ndarray, *, clearance: float = 0.,
                time_limit: float = 5., reduced: bool = True, max_free_pairs: int = 24,
                relative_gap: float = .01,
                cohesion: list[tuple[int, int]] | None = None,
-               protected: list[int] | None = None) -> dict:
+               protected: list[int] | None = None, module_limits: _ModuleLimits | None = None) -> dict:
     """Pin-accurate HPWL MILP with selectable 0/90° rotations and nonoverlap.
 
     Reduced mode fixes separating directions inherited from a feasible hierarchy
@@ -457,16 +549,23 @@ def solve_hpwl(board: dict, initial: np.ndarray, *, clearance: float = 0.,
     sizes = extents(board, initial)
     model = _LinearModel()
     xy, rot = [], []
+    board_extent = np.array([board["width"], board["height"]])
     for i, comp in enumerate(comps):
         if comp["fixed"]:
             xy.append([model.var(initial[i, k], initial[i, k]) for k in range(2)])
             rot.append(None)
         else:
-            xy.append([model.var(0., board["width"]), model.var(0., board["height"])])
+            bounds = module_limits.core_bounds.get(i) if module_limits is not None else None
+            lo, hi = bounds if bounds is not None else (np.zeros(2), board_extent)
+            xy.append([model.var(lo[k], hi[k]) for k in range(2)])
             rot.append(None if i in protected else model.var(0., 1., integer=1))
     for i in range(n):
         margin = clearance + (0. if comps[i]["fixed"] else 1e-5)
-        for axis, board_extent in enumerate((board["width"], board["height"])):
+        if module_limits is not None and not comps[i]["fixed"]:
+            lower, upper = module_limits.regions[module_limits.module_ids[i]]
+        else:
+            lower, upper = np.zeros(2), board_extent
+        for axis in range(2):
             half = sizes[i, axis] / 2
             delta = (sizes[i, 1-axis] - sizes[i, axis]) / 2
             low = {xy[i][axis]: 1.}
@@ -474,8 +573,8 @@ def solve_hpwl(board: dict, initial: np.ndarray, *, clearance: float = 0.,
             if rot[i] is not None:
                 low[rot[i]] = -delta
                 high[rot[i]] = delta
-            model.add(low, lower=half + margin)
-            model.add(high, upper=board_extent - half - margin)
+            model.add(low, lower=lower[axis] + half + margin)
+            model.add(high, upper=upper[axis] - half - margin)
     pairs = [(i, j) for i in range(n) for j in range(i + 1, n)
              if comps[i]["side"] == comps[j]["side"]
              and not (comps[i]["fixed"] and comps[j]["fixed"])]
@@ -485,7 +584,6 @@ def solve_hpwl(board: dict, initial: np.ndarray, *, clearance: float = 0.,
             np.abs(initial[ij[0], :2] - initial[ij[1], :2]) /
             ((sizes[ij[0]] + sizes[ij[1]]) / 2 + .1)))
         free = set(closeness[:max_free_pairs])
-    big_m = 3 * max(board["width"], board["height"])
     fixed_relations = 0
 
     def separation(i, j, direction, switch=None, obstacle=None):
@@ -502,6 +600,10 @@ def solve_hpwl(board: dict, initial: np.ndarray, *, clearance: float = 0.,
         if j is not None and rot[j] is not None:
             coeff[rot[j]] = (sizes[j, 1-axis] - sizes[j, axis]) / 2
         if switch is not None:
+            # Board variables and all rotated extents are already bounded.
+            big_m = 3 * board_extent[axis] + clearance
+            if obstacle is not None:
+                big_m += abs(obstacle[axis]) + wh_j[axis] / 2
             coeff[switch] = big_m
             rhs += big_m
         model.add(coeff, upper=rhs)
@@ -552,6 +654,8 @@ def solve_hpwl(board: dict, initial: np.ndarray, *, clearance: float = 0.,
                   runtime_s=time.perf_counter() - start, variables=len(model.cost),
                   binary_variables=int(sum(model.integer)), constraints=len(model.row_lower),
                   fixed_relations=fixed_relations, reduced=reduced,
+                  module_regions=len(module_limits.regions) if module_limits is not None else 0,
+                  bounded_cores=len(module_limits.core_bounds) if module_limits is not None else 0,
                   mip_gap=float(result.mip_gap) if getattr(result, "mip_gap", None) is not None else None)
     if result.x is not None:
         poses = initial.copy()
@@ -561,7 +665,8 @@ def solve_hpwl(board: dict, initial: np.ndarray, *, clearance: float = 0.,
                 poses[i, 2] = (int(initial[i, 2]) + int(round(result.x[rot[i]]))) % 4
             if comps[i]["fixed"]:
                 poses[i] = initial[i]
-        if is_legal(board, poses, clearance):
+        if is_legal(board, poses, clearance) and (
+                module_limits is None or module_limits.contains(board, poses, clearance)):
             answer.update(success=True, poses=poses, objective=weighted_hpwl(board, poses))
         else:
             answer["message"] += "; rejected by independent geometry oracle"
@@ -598,13 +703,15 @@ def align_components(board: dict, initial: np.ndarray, clearance: float,
     accepted = 0
     sizes = extents(board, poses)
     current_count = before
+    cells = np.floor(poses[:, :2] / cell_size)
     for i, comp in enumerate(board["components"]):
         if comp["fixed"] or i in protected or comp["kind"] != "passive":
             continue
         peers = [j for j, other in enumerate(board["components"]) if i != j
                  and other["side"] == comp["side"]
+                 and other["kind"] == "passive"
                  and np.allclose(sizes[i], sizes[j], atol=.05, rtol=0)
-                 and np.linalg.norm(poses[i, :2] - poses[j, :2]) < 8.]
+                 and np.array_equal(cells[i], cells[j])]
         original = poses[i].copy()
         committed = False
         for j in peers:
@@ -630,9 +737,12 @@ def optimize(board: dict, initial: np.ndarray, *, seed: int = 0, clearance: floa
              time_limit: float = 5., iterations: int = 20000,
              free_pair_limit: int = 24, relative_gap: float = .01,
              alignment_cell: float = 8., alignment_tolerance: float = .15,
-             alignment_allowance: float = 1.01) -> dict:
+             alignment_allowance: float = 1.01, module_core_travel_mm: float = 2.,
+             compare_milp: bool = False) -> dict:
     """Run all stages; final cost stays below the initial cost, with alignment slack."""
     validate_board(board)
+    if not math.isfinite(module_core_travel_mm) or module_core_travel_mm < 0:
+        raise ValueError("module core travel must be finite and nonnegative")
     if not is_legal(board, initial, clearance):
         raise ValueError("optimizer requires a feasible initial placement")
     started = time.perf_counter()
@@ -654,12 +764,26 @@ def optimize(board: dict, initial: np.ndarray, *, seed: int = 0, clearance: floa
     timings["hierarchy_s"] = time.perf_counter() - t
     stage_costs = [("random", before), ("hierarchy", weighted_hpwl(board, poses))]
     t = time.perf_counter()
-    mp = solve_hpwl(board, poses, clearance=clearance, time_limit=time_limit,
-                    cohesion=hierarchy["cohesive"] + hierarchy["priority_pairs"],
-                    protected=hierarchy["protected"], max_free_pairs=free_pair_limit,
-                    relative_gap=relative_gap)
+    mp_seed = poses
+    limits = _module_limits(board, poses, hierarchy, clearance, module_core_travel_mm)
+    mp_options = dict(clearance=clearance, cohesion=hierarchy["cohesive"] + hierarchy["priority_pairs"],
+                      protected=hierarchy["protected"], max_free_pairs=free_pair_limit,
+                      relative_gap=relative_gap, module_limits=limits)
+    mp = reduced = solve_hpwl(board, mp_seed, time_limit=time_limit, **mp_options)
+    remaining = time_limit - (time.perf_counter() - t)
+    if not mp["success"] and remaining > 0 and (limits is not None or hierarchy["cohesive"]):
+        relaxed_options = {**mp_options, "module_limits": None, "cohesion": hierarchy["priority_pairs"]}
+        mp = solve_hpwl(board, mp_seed, time_limit=remaining, **relaxed_options)
+        stages["mp_recovery"] = {"first_status": reduced["status"], "first_message": reduced["message"],
+                                 "released": "module regions and group cohesion"}
     timings["mp_s"] = time.perf_counter() - t
     stages["mp"] = {k: v for k, v in mp.items() if k != "poses"}
+    if limits is not None:
+        stages["module_limits"] = {
+            "regions": limits.regions, "core_bounds": {
+                board["components"][i]["ref"]: bounds for i, bounds in limits.core_bounds.items()},
+            "module_ids": limits.module_ids, "core_travel_mm": module_core_travel_mm,
+        }
     if mp["success"] and mp["objective"] < weighted_hpwl(board, poses):
         poses = mp["poses"]
     stage_costs.append(("mp", weighted_hpwl(board, poses)))
@@ -692,7 +816,14 @@ def optimize(board: dict, initial: np.ndarray, *, seed: int = 0, clearance: floa
     stage_costs.append(("alignment", weighted_hpwl(board, poses)))
     if not is_legal(board, poses, clearance):
         raise RuntimeError("internal error: final placement failed independent legality check")
+    runtime = time.perf_counter() - started
+    if compare_milp and limits is not None:
+        full = solve_hpwl(board, mp_seed, reduced=False, time_limit=time_limit, **mp_options)
+        stages["mp_ablation"] = {
+            name: {k: v for k, v in result.items() if k != "poses"}
+            for name, result in (("reduced", reduced), ("full", full))
+        }
     return {"poses": poses, "cost_before": before, "cost_after": weighted_hpwl(board, poses),
-            "runtime_s": time.perf_counter() - started, "stages": stages,
+            "runtime_s": runtime, "stages": stages,
             "timings": timings, "stage_costs": stage_costs, "seed": seed,
             "mp_poses": mp_poses}

@@ -122,6 +122,18 @@ def test_rejects_fixed_motion_before_creating_output(tmp_path, board):
     assert not output.exists()
 
 
+def test_native_export_rejects_moving_a_lock_missing_from_saved_model(tmp_path, board, pcbnew_python):
+    index = next(i for i, c in enumerate(board["components"]) if c["ref"] == "U4")
+    assert board["components"][index]["fixed"]
+    board["components"][index]["fixed"] = False
+    poses = human_poses(board)
+    poses[index, 0] += 1.
+    output = tmp_path / "stale.kicad_pcb"
+    with pytest.raises(RuntimeError, match="Cannot move KiCad-locked footprint U4"):
+        export_board(board, poses, SOURCE, output, pcbnew_python=pcbnew_python)
+    assert not output.exists()
+
+
 def test_rejects_wrong_source_identity(tmp_path, board):
     changed = copy.deepcopy(board)
     changed["source"]["sha256"] = "0" * 64

@@ -165,3 +165,43 @@ def make_synthetic() -> dict:
                 obstacles=[[5., 5., 6., 6.]],
                 source={"type": "synthetic", "description": "Designed reference; not a human PCB",
                         "units": "mm", "license": "MIT"})
+
+
+def make_synthetic_two_modules() -> dict:
+    """A small fixed-budget fixture for testing inter-module relaxation and MILP."""
+    bodies = [
+        ("J1", "connector", 2, 10, 2, 2),
+        ("U1", "core", 10, 10, 4, 3),
+        ("U2", "core", 23, 10, 4, 3),
+        ("R1", "passive", 8.5, 14, 2.1, 1.2),
+        ("R2", "passive", 11.5, 14, 2.1, 1.2),
+        ("R3", "passive", 23, 14, 2.1, 1.2),
+        ("R4", "passive", 16, 4, 1.6, 0.9),
+        ("R5", "passive", 20, 4, 1.6, 0.9),
+        ("R6", "passive", 24, 4, 1.6, 0.9),
+        ("R7", "passive", 28, 4, 1.6, 0.9),
+    ]
+    connections = [
+        ("P1", 3, [[1, -1.2, 1.4], [3, 0, -0.4]]),
+        ("P2", 3, [[1, 1.2, 1.4], [4, 0, -0.4]]),
+        ("P3", 3, [[2, 0, 1.4], [5, 0, -0.4]]),
+        ("LINK", 1, [[1, 1.8, 0], [2, -1.8, 0]]),
+        ("PORT", 1, [[0, 0.8, 0], [6, -0.5, 0]]),
+        ("AUX1", 1, [[1, 0.8, -1.4], [7, -0.5, 0]]),
+        ("AUX2", 1, [[2, 0, -1.4], [8, -0.5, 0]]),
+        ("AUX3", 1, [[2, 1.8, -1.4], [9, -0.5, 0]]),
+    ]
+    return {
+        "schema_version": 1, "name": "synthetic_two_modules", "width": 32, "height": 20,
+        "components": [
+            {"ref": ref, "kind": kind, "x": x, "y": y, "width": w, "height": h,
+             "rotation": 0, "side": "front", "fixed": ref == "J1"}
+            for ref, kind, x, y, w, h in bodies
+        ],
+        "nets": [
+            {"name": name, "weight": weight, "priority": weight == 3, "pins": pins}
+            for name, weight, pins in connections
+        ],
+        "obstacles": [[16, 9, 2, 3]],
+        "source": {"type": "synthetic", "license": "MIT"},
+    }

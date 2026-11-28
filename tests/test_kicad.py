@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from hieplace.kicad import load_board, parse_sexpr
+from hieplace.model import human_poses, is_legal
 
 
 BOARD = '''(kicad_pcb (version 20241229)
@@ -90,6 +91,42 @@ class KiCadTests(unittest.TestCase):
         text = BOARD.replace('(gr_rect (start 10 20) (end 30 40) (layer "Edge.Cuts"))', '')
         with self.assertRaisesRegex(ValueError, "Edge.Cuts"):
             self.board(text)
+
+    def test_modern_and_legacy_lock_syntax(self):
+        for token, fixed in (("(locked yes)", True), ("locked", True), ("(locked no)", False)):
+            with self.subTest(token=token):
+                board = self.board(BOARD.replace('(property "Reference" "R1")',
+                                                 f'(property "Reference" "R1") {token}'))
+                self.assertIs(board["components"][1]["fixed"], fixed)
+
+    def test_orthogonal_cutout_and_internal_hole_are_obstacles(self):
+        edges = ('(gr_poly (pts (xy 10 20) (xy 30 20) (xy 30 33)'
+                 ' (xy 25 33) (xy 25 40) (xy 10 40)) (layer "Edge.Cuts"))'
+                 '(gr_rect (start 12 22) (end 14 24) (layer "Edge.Cuts"))')
+        text = BOARD.replace('(gr_rect (start 10 20) (end 30 40) (layer "Edge.Cuts"))', edges)
+        board = self.board(text)
+        self.assertEqual(board["source"]["outline_model"], "orthogonal-with-obstacles")
+        poses = human_poses(board)
+        self.assertTrue(is_legal(board, poses))
+        for invalid in ((17.5, 3.5), (3, 17)):
+            trial = poses.copy()
+            trial[1, :2] = invalid
+            self.assertFalse(is_legal(board, trial), invalid)
+
+    def test_unsupported_curved_outline_is_rejected(self):
+        text = BOARD.replace('(gr_rect (start 10 20) (end 30 40) (layer "Edge.Cuts"))',
+                             '(gr_circle (center 20 30) (end 30 30) (layer "Edge.Cuts"))')
+        with self.assertRaisesRegex(ValueError, "Unsupported Edge.Cuts"):
+            self.board(text)
+
+    def test_placement_keepout_is_an_obstacle(self):
+        zone = ('(zone (layer "B.Cu") (keepout (footprints not_allowed))'
+                ' (polygon (pts (xy 23 34) (xy 28 34) (xy 28 38) (xy 23 38))))')
+        board = self.board(BOARD[:-1] + zone + ")")
+        poses = human_poses(board)
+        self.assertTrue(is_legal(board, poses))
+        poses[1, :2] = [15.5, 4]
+        self.assertFalse(is_legal(board, poses))
 
     def test_pad_fallback_has_positive_bounds(self):
         text = BOARD.replace('(fp_rect (start -1 -1) (end 1 1) (layer "F.CrtYd"))', '')

@@ -12,7 +12,7 @@
       "height": 1.2199999999999989,
       "rotation": 0,
       "side": "front",
-      "fixed": false,
+      "fixed": true,
       "kind": "other",
       "geometry_source": "courtyard",
       "footprint": "antmicro-footprints:WLP-4_0.82x0.82mm",
@@ -1047,7 +1047,7 @@
       "height": 1.6800000000000068,
       "rotation": 0,
       "side": "front",
-      "fixed": false,
+      "fixed": true,
       "kind": "other",
       "geometry_source": "courtyard",
       "footprint": "antmicro-footprints:Bosch_WLCSP-6_0.84x1.18mm",
@@ -3335,6 +3335,8 @@
       100.32
     ],
     "outline_model": "exact-rectangle",
+    "outline_obstacles": 0,
+    "footprint_keepouts": 0,
     "edge_graphics": 1,
     "excluded_footprints": [
       "REF**",

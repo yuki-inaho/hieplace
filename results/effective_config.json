@@ -11,13 +11,16 @@
   "boards": [
     "hdmi-edid-debug-board",
     "pmod-i3c-sensor-board",
-    "synthetic_core_27"
+    "synthetic_core_27",
+    "synthetic_two_modules"
   ],
   "clearance_mm": 0.0,
   "local_iterations": 60000,
   "milp_time_limit_s": 5.0,
   "milp_relative_gap": 0.01,
   "free_pair_limit": 24,
+  "module_core_travel_mm": 2.0,
+  "milp_ablation_board": "synthetic_two_modules",
   "alignment_cell_mm": 8.0,
   "alignment_tolerance_mm": 0.15,
   "alignment_cost_allowance": 1.01,

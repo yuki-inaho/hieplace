@@ -8,7 +8,7 @@ import sys
 from ._json import write_json
 from .kicad import load_board
 from .kicad_export import export_board
-from .model import human_poses, load_json, validate_board
+from .model import human_poses, is_legal, load_json, validate_board
 from .placement import optimize, random_legal
 
 
@@ -47,6 +47,8 @@ def place_board(
             board = load_json(source)
         else:
             raise ValueError("input must be a .kicad_pcb or normalized .json board")
+        if board.get("source", {}).get("outline_model") == "bounding-box-only":
+            raise ValueError("Re-import the source PCB to check its actual Edge.Cuts before placement")
         poses = human_poses(board) if initial == "source" else random_legal(board, seed, clearance)
     except (AttributeError, KeyError, TypeError) as exc:
         raise ValueError(f"invalid board in {source}: {exc}") from exc
@@ -81,6 +83,9 @@ def export_placement(placement: Path, source: Path, output: Path, pcbnew_python:
     try:
         board, poses = saved["board"], saved["poses"]
         validate_board(board)
+        clearance = float(saved.get("clearance_mm", 0.))
+        if not math.isfinite(clearance) or clearance < 0 or not is_legal(board, poses, clearance):
+            raise ValueError("Placement violates the saved board geometry or fixed poses")
         return export_board(board, poses, source, output, pcbnew_python)
     except (AttributeError, KeyError, TypeError) as exc:
         raise ValueError(f"invalid placement in {placement}: {exc}") from exc

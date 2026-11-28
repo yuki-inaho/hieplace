@@ -1,15 +1,14 @@
 {
   "footprints_retained": 96,
-  "fixed_footprints_preserved": 20,
+  "fixed_footprints_preserved": 22,
   "non_target_footprints_preserved": 13,
   "tracks_after": 0,
   "zones_after": 0,
   "pins_verified": 211,
-  "max_pin_error_mm": 1.323688353206032e-06,
+  "max_pin_error_mm": 1.2840952233729222e-06,
   "format": "KiCad placement-only; routing removed",
-  "pcbnew_version": "9.0.2+dfsg-1",
+  "pcbnew_version": "9.0.9-9.0.9~ubuntu24.04.1",
   "moved_refs": [
-    "U5",
     "F1",
     "R30",
     "R21",
@@ -50,7 +49,6 @@
     "D2",
     "R48",
     "U8",
-    "U4",
     "C8",
     "R5",
     "R32",
@@ -82,7 +80,7 @@
     "Non-target/DNP footprints and their pads remain at original positions"
   ],
   "source_sha256": "46b3d94b4574a698f273c4324e7b5a5bcb1779663b037b6bdecfe43bc2017b74",
-  "output_sha256": "c20d053899a5423cb11860b2bd2eee617476dd9e153b88de9cecf5164d51b036",
-  "output": "<workspace>/results/kicad/pmod-i3c-sensor-board_optimized.kicad_pcb",
+  "output_sha256": "3e83ccf52f3d2c554a14bcbb1d9dfe658aeace1a9f6cb407ae30f1d368280d81",
+  "output": "kicad/pmod-i3c-sensor-board_optimized.kicad_pcb",
   "source_unchanged": true
 }

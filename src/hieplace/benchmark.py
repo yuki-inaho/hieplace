@@ -7,6 +7,7 @@ import csv
 import hashlib
 import importlib.metadata
 import json
+import math
 import platform
 from pathlib import Path
 import sys
@@ -18,9 +19,20 @@ import numpy as np
 from ._json import write_json
 from .backend import evaluate, refine
 from .metrics import measure
-from .model import human_poses, load_json, make_synthetic
+from .model import human_poses, load_json, make_synthetic, make_synthetic_two_modules
 from .placement import optimize, random_legal, solve_hpwl
 from .visualize import render_comparison, render_summary
+
+
+_RUN_METHODS = {
+    "Random legal": ("random", "poses"),
+    "Flat equal-trials": ("flat_equal_trials", "poses"),
+    "Hierarchical": ("hierarchical", "poses"),
+    "Hierarchy MP stage": ("hierarchical", "mp_poses"),
+}
+_MATCHED_METHOD = "Flat time-matched"
+_SYNTHETIC_BOARDS = {"synthetic_core_27": make_synthetic,
+                     "synthetic_two_modules": make_synthetic_two_modules}
 
 
 def sha256(path: Path) -> str:
@@ -36,21 +48,23 @@ def _time_matched(board: dict, initial: np.ndarray, budget: float, seed: int,
     """
     poses = initial.copy()
     calls, trace = [], []
+    attempted = 0
     start = time.perf_counter()
     for turn in range(max_rounds):
-        batch_seed = seed + turn * 104729
+        batch_seed = (seed + turn * 104729) % 2**64
         result = refine(board, poses, clearance=clearance, seed=batch_seed,
                         iterations=batch_iterations)
         poses = np.asarray(result["poses"])
         calls.append({"seed": batch_seed, "iterations": batch_iterations,
-                      "accepted": result["accepted"]})
+                      "attempted": result["attempted"], "accepted": result["accepted"]})
+        attempted += result["attempted"]
         trace.append([time.perf_counter() - start, evaluate(board, poses)["weighted_hpwl"]])
-        if time.perf_counter() - start >= budget:
+        if not result["attempted"] or time.perf_counter() - start >= budget:
             break
     elapsed = time.perf_counter() - start
     return {"poses": poses, "runtime_s": elapsed, "requested_budget_s": budget,
             "budget_reached": elapsed >= budget, "rounds": len(calls), "calls": calls,
-            "trace": trace, "actual_iterations": len(calls) * batch_iterations}
+            "trace": trace, "actual_iterations": attempted}
 
 
 def run_experiment(config_path: Path, output: Path, *, seeds: list[int] | None = None,
@@ -60,16 +74,24 @@ def run_experiment(config_path: Path, output: Path, *, seeds: list[int] | None =
     config = tomllib.loads(config_path.read_text(encoding="utf-8"))
     if seeds is not None:
         config["seeds"] = seeds
-        config["figure_seed"] = seeds[0]
+        if seeds:
+            config["figure_seed"] = seeds[0]
     if boards is not None:
         config["boards"] = boards
     if not config["seeds"] or not config["boards"]:
         raise ValueError("at least one seed and board are required")
+    if len(set(config["seeds"])) != len(config["seeds"]) or len(set(config["boards"])) != len(config["boards"]):
+        raise ValueError("benchmark boards and seeds must be unique")
     output.mkdir(parents=True, exist_ok=True)
     write_json(output / "effective_config.json", config)
     selected = []
     for name in config["boards"]:
-        board = make_synthetic() if name == "synthetic_core_27" else load_json(root / "data/boards" / f"{name}.json")
+        factory = _SYNTHETIC_BOARDS.get(name)
+        board = factory() if factory else load_json(root / "data/boards" / f"{name}.json")
+        if board["name"] != name:
+            raise ValueError(f"board name must match benchmark selection: {name}")
+        if board.get("source", {}).get("outline_model") == "bounding-box-only":
+            raise ValueError(f"Re-import {name} to benchmark its actual Edge.Cuts")
         selected.append(board)
         write_json(output / "inputs" / f"{name}.json", board)
     rows, all_runs = [], []
@@ -104,7 +126,7 @@ def run_experiment(config_path: Path, output: Path, *, seeds: list[int] | None =
                           iterations=config["local_iterations"])
             flat["runtime_s"] = time.perf_counter() - tick
             add(board, "Flat equal-trials", seed, flat["poses"], flat["runtime_s"],
-                {"actual_iterations": config["local_iterations"]})
+                {"actual_iterations": flat["attempted"]})
             hierarchy = optimize(board, initial, seed=seed, clearance=gap,
                                   time_limit=config["milp_time_limit_s"],
                                   iterations=config["local_iterations"],
@@ -112,9 +134,11 @@ def run_experiment(config_path: Path, output: Path, *, seeds: list[int] | None =
                                   relative_gap=config["milp_relative_gap"],
                                   alignment_cell=config["alignment_cell_mm"],
                                   alignment_tolerance=config["alignment_tolerance_mm"],
-                                  alignment_allowance=config["alignment_cost_allowance"])
+                                  alignment_allowance=config["alignment_cost_allowance"],
+                                  module_core_travel_mm=config.get("module_core_travel_mm", 2.),
+                                  compare_milp=name == config.get("milp_ablation_board"))
             final_metrics = add(board, "Hierarchical", seed, hierarchy["poses"], hierarchy["runtime_s"],
-                                {"actual_iterations": config["local_iterations"],
+                                {"actual_iterations": hierarchy["stages"]["refinement"]["attempted"],
                                  "mp_success": hierarchy["stages"]["mp"]["success"]})
             add(board, "Hierarchy MP stage", seed, hierarchy["mp_poses"],
                 hierarchy["timings"]["hierarchy_s"] + hierarchy["timings"]["mp_s"])
@@ -152,7 +176,7 @@ def run_experiment(config_path: Path, output: Path, *, seeds: list[int] | None =
     write_json(output / "metrics.json", rows)
     fieldnames = list(dict.fromkeys(key for row in rows for key in row))
     with (output / "metrics.csv").open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fieldnames)
+        writer = csv.DictWriter(stream, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     render_summary([row for row in rows if row["method"] in {
@@ -185,40 +209,88 @@ def run_experiment(config_path: Path, output: Path, *, seeds: list[int] | None =
             "runtime_s": receipt["runtime_s"], "verification": verification}
 
 
+def _read_result(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _sample_key(row: dict) -> tuple:
+    return row["board"], row["seed"], row["method"]
+
+
+def _result_samples(output: Path, config: dict):
+    """Yield the complete set of samples dictated by the effective experiment."""
+    methods = dict(_RUN_METHODS)
+    if config["flat_time_match"]:
+        methods[_MATCHED_METHOD] = ("flat_time_matched", "poses")
+    for name in config["boards"]:
+        board = load_json(output / "inputs" / f"{name}.json")
+        if board["name"] != name:
+            raise ValueError(f"saved input does not match board {name}")
+        reference = "Designed reference" if board["source"].get("type") == "synthetic" else "Human"
+        yield (name, None, reference), board, human_poses(board), {}
+        for seed in config["seeds"]:
+            run = _read_result(output / "runs" / f"{name}_seed{seed}.json")
+            if (run["board"], run["seed"]) != (name, seed):
+                raise ValueError(f"saved run identity does not match {name}, seed {seed}")
+            for method, (key, pose_key) in methods.items():
+                sample = run[key]
+                labels = {}
+                if method == "Flat equal-trials":
+                    labels["actual_iterations"] = sample["attempted"]
+                elif method == "Hierarchical":
+                    labels.update(actual_iterations=sample["stages"]["refinement"]["attempted"],
+                                  mp_success=sample["stages"]["mp"]["success"])
+                elif method == _MATCHED_METHOD:
+                    labels.update(actual_iterations=sum(call["attempted"] for call in sample["calls"]),
+                                  budget_reached=sample["budget_reached"])
+                yield (name, seed, method), board, np.asarray(sample[pose_key]), labels
+            if seed == config["seeds"][0] and name == config["direct_milp_board"]:
+                direct = _read_result(output / "direct_milp.json")
+                yield (name, seed, "Direct MILP"), board, np.asarray(direct["poses"]), {
+                    "mp_success": direct["success"], "solver_status": direct["status"],
+                }
+
+
 def verify_results(output: Path) -> dict:
-    """Recompute all delivered rows from saved inputs and poses, including failures."""
+    """Verify table coverage, CSV/JSON agreement, and recomputed placement metrics."""
     output = Path(output)
-    rows = json.loads((output / "metrics.json").read_text())
-    config = json.loads((output / "effective_config.json").read_text())
-    maximum_error, checked, legal = 0., 0, 0
-    failures = []
-    for row in rows:
-        board = load_json(output / "inputs" / f"{row['board']}.json")
-        method = row["method"]
-        if method in ("Human", "Designed reference"):
-            poses = human_poses(board)
-        elif method == "Direct MILP":
-            poses = np.asarray(json.loads((output / "direct_milp.json").read_text())["poses"])
-        else:
-            run = json.loads((output / "runs" / f"{row['board']}_seed{row['seed']}.json").read_text())
-            key = {"Random legal": "random", "Flat equal-trials": "flat_equal_trials",
-                   "Flat time-matched": "flat_time_matched", "Hierarchical": "hierarchical",
-                   "Hierarchy MP stage": "hierarchical"}[method]
-            poses = np.asarray(run[key]["mp_poses" if method == "Hierarchy MP stage" else "poses"])
-        measured = measure(board, poses, config["clearance_mm"],
-                           alignment_cell=config["alignment_cell_mm"],
-                           alignment_tolerance=config["alignment_tolerance_mm"])
-        errors = [abs(float(measured[k]) - float(row[k])) for k in measured if k != "legal"]
-        error = max(errors, default=0.)
-        maximum_error = max(maximum_error, error)
-        checked += 1
-        legal += int(measured["legal"])
-        if error > 1e-7 or measured["legal"] != row["legal"]:
-            failures.append({"board": row["board"], "method": method, "seed": row["seed"], "error": error})
-    if failures:
-        raise ValueError(f"saved result verification failed: {failures}")
-    return {"rows_checked": checked, "legal_rows": legal, "maximum_metric_error": maximum_error,
-            "mismatches": failures, "status": "passed"}
+    try:
+        rows = _read_result(output / "metrics.json")
+        config = _read_result(output / "effective_config.json")
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("metrics.json must contain a nonempty row list")
+        by_key = {_sample_key(row): row for row in rows}
+        if len(by_key) != len(rows):
+            raise ValueError("duplicate board/seed/method in metrics.json")
+        expected = list(_result_samples(output, config))
+        keys = {key for key, *_ in expected}
+        if by_key.keys() != keys or len(keys) != len(expected):
+            raise ValueError(f"wrong board/seed/method coverage, missing={keys - by_key.keys()}, "
+                             f"unexpected={by_key.keys() - keys}")
+        with (output / "metrics.csv").open(newline="", encoding="utf-8") as stream:
+            csv_rows = list(csv.DictReader(stream))
+        columns = {field for row in rows for field in row}
+        as_csv = [{field: "" if row.get(field) is None else str(row[field])
+                   for field in columns} for row in rows]
+        if csv_rows != as_csv:
+            raise ValueError("metrics.csv does not match metrics.json")
+        maximum_error, legal = 0., 0
+        for key, board, poses, labels in expected:
+            row = by_key[key]
+            measured = measure(board, poses, config["clearance_mm"],
+                               alignment_cell=config["alignment_cell_mm"],
+                               alignment_tolerance=config["alignment_tolerance_mm"])
+            errors = [abs(float(measured[k]) - float(row[k])) for k in measured if k != "legal"]
+            if (not all(math.isfinite(error) and error <= 1e-7 for error in errors)
+                    or measured["legal"] is not row["legal"]
+                    or any(type(row[k]) is not type(v) or row[k] != v for k, v in labels.items())):
+                raise ValueError(f"measured fields disagree for {key}")
+            maximum_error = max(maximum_error, *errors)
+            legal += int(measured["legal"])
+    except (KeyError, TypeError, ValueError, OSError) as exc:
+        raise ValueError(f"saved result verification failed: {exc}") from exc
+    return {"rows_checked": len(expected), "legal_rows": legal, "maximum_metric_error": maximum_error,
+            "mismatches": [], "status": "passed"}
 
 
 def replay_flat(output: Path, board_name: str, seed: int) -> dict:
