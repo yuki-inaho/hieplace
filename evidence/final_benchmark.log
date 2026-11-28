@@ -1,0 +1,44 @@
+uv run --locked hieplace benchmark --config experiments.toml --out results
+RUN hdmi-edid-debug-board seed=11
+  cost 3902.28 -> 1295.37; human 1404.21; legal=True; time=1.794s
+RUN hdmi-edid-debug-board seed=23
+  cost 4090.33 -> 1296.23; human 1404.21; legal=True; time=2.079s
+RUN hdmi-edid-debug-board seed=37
+  cost 4130.56 -> 1289.55; human 1404.21; legal=True; time=2.172s
+RUN hdmi-edid-debug-board seed=51
+  cost 4075.72 -> 1296.77; human 1404.21; legal=True; time=1.943s
+RUN hdmi-edid-debug-board seed=73
+  cost 4013.19 -> 1295.07; human 1404.21; legal=True; time=1.889s
+RUN pmod-i3c-sensor-board seed=11
+  cost 1315.63 -> 678.20; human 646.61; legal=True; time=1.281s
+RUN pmod-i3c-sensor-board seed=23
+  cost 1288.35 -> 680.23; human 646.61; legal=True; time=1.487s
+RUN pmod-i3c-sensor-board seed=37
+  cost 1339.83 -> 669.60; human 646.61; legal=True; time=1.613s
+RUN pmod-i3c-sensor-board seed=51
+  cost 1320.39 -> 683.29; human 646.61; legal=True; time=1.518s
+RUN pmod-i3c-sensor-board seed=73
+  cost 1279.74 -> 668.08; human 646.61; legal=True; time=1.529s
+RUN synthetic_core_27 seed=11
+  cost 3538.48 -> 768.58; human 923.04; legal=True; time=0.642s
+RUN synthetic_core_27 seed=23
+  cost 3574.70 -> 769.53; human 923.04; legal=True; time=0.538s
+RUN synthetic_core_27 seed=37
+  cost 3239.52 -> 780.87; human 923.04; legal=True; time=0.770s
+RUN synthetic_core_27 seed=51
+  cost 2752.65 -> 778.46; human 923.04; legal=True; time=0.640s
+RUN synthetic_core_27 seed=73
+  cost 3813.15 -> 785.00; human 923.04; legal=True; time=0.717s
+{
+  "output": "results",
+  "rows": 79,
+  "runs": 15,
+  "runtime_s": 51.660903685999074,
+  "verification": {
+    "rows_checked": 79,
+    "legal_rows": 79,
+    "maximum_metric_error": 0.0,
+    "mismatches": [],
+    "status": "passed"
+  }
+}

@@ -1,0 +1,21 @@
+...FF......
+======================================================================
+FAIL: test_explicit_dnp_exclusion_retains_membership_change_record (test_kicad.KiCadTests.test_explicit_dnp_exclusion_retains_membership_change_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/tests/test_kicad.py", line 118, in test_explicit_dnp_exclusion_retains_membership_change_record
+    self.assertEqual(len(board["components"]), 2)
+AssertionError: 3 != 2
+
+======================================================================
+FAIL: test_fixed_connector_occupancy_clipping_preserves_pin_world_position (test_kicad.KiCadTests.test_fixed_connector_occupancy_clipping_preserves_pin_world_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/tests/test_kicad.py", line 106, in test_fixed_connector_occupancy_clipping_preserves_pin_world_position
+    self.assertAlmostEqual(c["x"] - c["width"] / 2, 0.0)
+AssertionError: -0.8000000000000007 != 0.0 within 7 places (0.8000000000000007 difference)
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.011s
+
+FAILED (failures=2)

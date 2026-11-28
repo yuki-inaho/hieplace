@@ -1,0 +1,16 @@
+uv run --locked pytest
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-8.3.5, pluggy-1.7.0
+rootdir: <workspace>/tmp/clean_restore/hieplace_repro
+configfile: pyproject.toml
+testpaths: tests
+collected 63 items
+
+tests/test_archive.py ..................                                 [ 28%]
+tests/test_backend.py ................                                   [ 53%]
+tests/test_export.py ........                                            [ 66%]
+tests/test_kicad.py ...........                                          [ 84%]
+tests/test_metrics.py ..                                                 [ 87%]
+tests/test_placement.py ........                                         [100%]
+
+============================== 63 passed in 2.68s ==============================

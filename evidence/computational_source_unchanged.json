@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checks": {
+    "src/hieplace/model.py": true,
+    "src/hieplace/placement.py": true,
+    "src/hieplace/connectivity.py": true,
+    "src/hieplace/backend.py": true,
+    "src/hieplace/metrics.py": true,
+    "src/hieplace/kicad.py": true,
+    "rust/src/lib.rs": true
+  },
+  "note": "Only documentation and presentation changed after the final benchmark."
+}

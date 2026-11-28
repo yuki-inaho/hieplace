@@ -1,0 +1,49 @@
+[build-system]
+requires = ["maturin==1.8.6"]
+build-backend = "maturin"
+
+[project]
+name = "hieplace"
+version = "0.1.0"
+description = "Hierarchical PCB placement and reproducible comparisons"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = {text = "MIT"}
+dependencies = [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "matplotlib==3.10.3",
+  "zstandard==0.23.0",
+]
+
+[project.scripts]
+hieplace = "hieplace.cli:main"
+
+[dependency-groups]
+dev = ["pytest==8.3.5", "maturin==1.8.6", "ruff==0.11.13"]
+
+[tool.maturin]
+manifest-path = "rust/Cargo.toml"
+python-source = "src"
+module-name = "hieplace._native"
+features = ["pyo3/extension-module"]
+locked = true
+include = [
+  { path = "LICENSE", format = "sdist" },
+  { path = ".python-version", format = "sdist" },
+  { path = "rust-toolchain.toml", format = "sdist" },
+  { path = "uv.lock", format = "sdist" },
+  { path = "docs/**/*.md", format = "sdist" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

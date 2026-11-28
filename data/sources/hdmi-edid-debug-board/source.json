@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/antmicro/hdmi-edid-debug-board",
+  "commit": "615be304c1d2a9ef7a1195692e9f67fb8a41cab3",
+  "files": [
+    {
+      "path": "hdmi-edid-debug-board.kicad_pcb",
+      "url": "https://raw.githubusercontent.com/antmicro/hdmi-edid-debug-board/615be304c1d2a9ef7a1195692e9f67fb8a41cab3/hdmi-edid-debug-board.kicad_pcb",
+      "sha256": "bb547fe1a4ecd7b1a2a3e0a288007219390a17e383a9c659b1bd293997ac3194",
+      "bytes": 6119529
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/antmicro/hdmi-edid-debug-board/615be304c1d2a9ef7a1195692e9f67fb8a41cab3/LICENSE",
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+      "bytes": 11358
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/antmicro/hdmi-edid-debug-board/615be304c1d2a9ef7a1195692e9f67fb8a41cab3/README.md",
+      "sha256": "72d3b22f20667949004cd4b773829c61f858ac6b6487d60883681bcf7e1d3cdd",
+      "bytes": 1555
+    }
+  ]
+}

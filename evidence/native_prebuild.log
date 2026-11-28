@@ -1,0 +1,405 @@
+FFFF.FFFF.FF.FF                                                          [100%]
+=================================== FAILURES ===================================
+_______ EvaluationContract.test_backends_match_on_seeded_random_layouts ________
+
+    def _native_module():
+        try:
+>           from . import _native
+E           ImportError: cannot import name '_native' from 'hieplace' (<workspace>/src/hieplace/__init__.py)
+
+src/hieplace/backend.py:157: ImportError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_backend.EvaluationContract testMethod=test_backends_match_on_seeded_random_layouts>
+
+    def test_backends_match_on_seeded_random_layouts(self):
+        rng = random.Random(1749)
+        for _ in range(30):
+            poses = [(rng.uniform(-3, 33), rng.uniform(-3, 23), rng.randrange(4)) for _ in self.poses]
+            py = evaluate(self.board, poses, 0.2, "python")
+>           rs = evaluate(self.board, poses, 0.2, "native")
+
+tests/test_backend.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/backend.py:169: in evaluate
+    raw = _evaluate_python(packed) if backend == "python" else _native_module().evaluate_raw(*packed.raw_args())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_module():
+        try:
+            from . import _native
+        except ImportError as exc:
+>           raise RuntimeError("native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native") from exc
+E           RuntimeError: native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native
+
+src/hieplace/backend.py:159: RuntimeError
+_____________ EvaluationContract.test_boundary_uses_full_clearance _____________
+
+    def _native_module():
+        try:
+>           from . import _native
+E           ImportError: cannot import name '_native' from 'hieplace' (<workspace>/src/hieplace/__init__.py)
+
+src/hieplace/backend.py:157: ImportError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_backend.EvaluationContract testMethod=test_boundary_uses_full_clearance>
+
+    def test_boundary_uses_full_clearance(self):
+        poses = [(2.1, 5.0, 0), self.poses[1]]
+        for backend in ("python", "native"):
+>           self.assertEqual(evaluate(self.board, poses, 0.0, backend)["boundary_violations"], 0)
+
+tests/test_backend.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/backend.py:169: in evaluate
+    raw = _evaluate_python(packed) if backend == "python" else _native_module().evaluate_raw(*packed.raw_args())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_module():
+        try:
+            from . import _native
+        except ImportError as exc:
+>           raise RuntimeError("native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native") from exc
+E           RuntimeError: native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native
+
+src/hieplace/backend.py:159: RuntimeError
+____________ EvaluationContract.test_clearance_is_required_edge_gap ____________
+
+    def _native_module():
+        try:
+>           from . import _native
+E           ImportError: cannot import name '_native' from 'hieplace' (<workspace>/src/hieplace/__init__.py)
+
+src/hieplace/backend.py:157: ImportError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_backend.EvaluationContract testMethod=test_clearance_is_required_edge_gap>
+
+    def test_clearance_is_required_edge_gap(self):
+        poses = [(4.0, 5.0, 0), (7.1, 5.0, 0)]
+        for backend in ("python", "native"):
+>           self.assertEqual(evaluate(self.board, poses, 0.0, backend)["overlap_pairs"], 0)
+
+tests/test_backend.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/backend.py:169: in evaluate
+    raw = _evaluate_python(packed) if backend == "python" else _native_module().evaluate_raw(*packed.raw_args())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_module():
+        try:
+            from . import _native
+        except ImportError as exc:
+>           raise RuntimeError("native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native") from exc
+E           RuntimeError: native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native
+
+src/hieplace/backend.py:159: RuntimeError
+____________ EvaluationContract.test_different_sides_do_not_collide ____________
+
+    def _native_module():
+        try:
+>           from . import _native
+E           ImportError: cannot import name '_native' from 'hieplace' (<workspace>/src/hieplace/__init__.py)
+
+src/hieplace/backend.py:157: ImportError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_backend.EvaluationContract testMethod=test_different_sides_do_not_collide>
+
+    def test_different_sides_do_not_collide(self):
+        self.board["components"][1]["side"] = "back"
+        for backend in ("python", "native"):
+>           value = evaluate(self.board, [(4, 5, 0), (4, 5, 0)], backend=backend)
+
+tests/test_backend.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/backend.py:169: in evaluate
+    raw = _evaluate_python(packed) if backend == "python" else _native_module().evaluate_raw(*packed.raw_args())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_module():
+        try:
+            from . import _native
+        except ImportError as exc:
+>           raise RuntimeError("native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native") from exc
+E           RuntimeError: native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native
+
+src/hieplace/backend.py:159: RuntimeError
+____________ EvaluationContract.test_multi_pin_hpwl_and_empty_nets _____________
+
+    def _native_module():
+        try:
+>           from . import _native
+E           ImportError: cannot import name '_native' from 'hieplace' (<workspace>/src/hieplace/__init__.py)
+
+src/hieplace/backend.py:157: ImportError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_backend.EvaluationContract testMethod=test_multi_pin_hpwl_and_empty_nets>
+
+    def test_multi_pin_hpwl_and_empty_nets(self):
+        self.board["nets"] = [
+            {"name": "many", "weight": 2.0, "pins": [[0, -2, 0], [0, 2, 0], [1, 0, 0]]},
+            {"name": "empty", "weight": 10.0, "pins": []},
+            {"name": "single", "weight": 10.0, "pins": [[0, 0, 0]]},
+        ]
+        for backend in ("python", "native"):
+>           value = evaluate(self.board, self.poses, backend=backend)
+
+tests/test_backend.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/backend.py:169: in evaluate
+    raw = _evaluate_python(packed) if backend == "python" else _native_module().evaluate_raw(*packed.raw_args())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_module():
+        try:
+            from . import _native
+        except ImportError as exc:
+>           raise RuntimeError("native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native") from exc
+E           RuntimeError: native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native
+
+src/hieplace/backend.py:159: RuntimeError
+____________ EvaluationContract.test_obstacles_apply_to_both_sides _____________
+
+    def _native_module():
+        try:
+>           from . import _native
+E           ImportError: cannot import name '_native' from 'hieplace' (<workspace>/src/hieplace/__init__.py)
+
+src/hieplace/backend.py:157: ImportError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_backend.EvaluationContract testMethod=test_obstacles_apply_to_both_sides>
+
+    def test_obstacles_apply_to_both_sides(self):
+        self.board["obstacles"] = [[24.0, 15.0, 1.0, 1.0]]
+        self.board["components"][1]["side"] = "back"
+        for backend in ("python", "native"):
+>           value = evaluate(self.board, self.poses, backend=backend)
+
+tests/test_backend.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/backend.py:169: in evaluate
+    raw = _evaluate_python(packed) if backend == "python" else _native_module().evaluate_raw(*packed.raw_args())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_module():
+        try:
+            from . import _native
+        except ImportError as exc:
+>           raise RuntimeError("native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native") from exc
+E           RuntimeError: native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native
+
+src/hieplace/backend.py:159: RuntimeError
+___ EvaluationContract.test_pin_offsets_and_weights_have_hand_computed_value ___
+
+    def _native_module():
+        try:
+>           from . import _native
+E           ImportError: cannot import name '_native' from 'hieplace' (<workspace>/src/hieplace/__init__.py)
+
+src/hieplace/backend.py:157: ImportError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_backend.EvaluationContract testMethod=test_pin_offsets_and_weights_have_hand_computed_value>
+
+    def test_pin_offsets_and_weights_have_hand_computed_value(self):
+        for backend in ("python", "native"):
+>           value = evaluate(self.board, self.poses, backend=backend)
+
+tests/test_backend.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/backend.py:169: in evaluate
+    raw = _evaluate_python(packed) if backend == "python" else _native_module().evaluate_raw(*packed.raw_args())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_module():
+        try:
+            from . import _native
+        except ImportError as exc:
+>           raise RuntimeError("native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native") from exc
+E           RuntimeError: native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native
+
+src/hieplace/backend.py:159: RuntimeError
+___ EvaluationContract.test_quarter_turn_rotates_pins_and_rectangle_together ___
+
+    def _native_module():
+        try:
+>           from . import _native
+E           ImportError: cannot import name '_native' from 'hieplace' (<workspace>/src/hieplace/__init__.py)
+
+src/hieplace/backend.py:157: ImportError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_backend.EvaluationContract testMethod=test_quarter_turn_rotates_pins_and_rectangle_together>
+
+    def test_quarter_turn_rotates_pins_and_rectangle_together(self):
+        poses = [(4.0, 5.0, 1), (24.0, 15.0, 2)]
+        for backend in ("python", "native"):
+            # (4, 7) and (25, 15): 21 + 8 = 29.
+>           self.assertEqual(evaluate(self.board, poses, backend=backend)["hpwl"], 29.0)
+
+tests/test_backend.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/backend.py:169: in evaluate
+    raw = _evaluate_python(packed) if backend == "python" else _native_module().evaluate_raw(*packed.raw_args())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_module():
+        try:
+            from . import _native
+        except ImportError as exc:
+>           raise RuntimeError("native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native") from exc
+E           RuntimeError: native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native
+
+src/hieplace/backend.py:159: RuntimeError
+__ RefinementContract.test_refine_improves_cost_preserves_fixed_and_legality ___
+
+    def _native_module():
+        try:
+>           from . import _native
+E           ImportError: cannot import name '_native' from 'hieplace' (<workspace>/src/hieplace/__init__.py)
+
+src/hieplace/backend.py:157: ImportError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_backend.RefinementContract testMethod=test_refine_improves_cost_preserves_fixed_and_legality>
+
+    def test_refine_improves_cost_preserves_fixed_and_legality(self):
+        board = small_board(); poses = human_poses(board)
+>       result = refine(board, poses, clearance=0.2, iterations=6000, seed=17)
+
+tests/test_backend.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/backend.py:187: in refine
+    output, trace, accepted = _native_module().refine_raw(*packed.raw_args(), packed.fixed, int(iterations), int(seed))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_module():
+        try:
+            from . import _native
+        except ImportError as exc:
+>           raise RuntimeError("native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native") from exc
+E           RuntimeError: native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native
+
+src/hieplace/backend.py:159: RuntimeError
+__ RefinementContract.test_refine_is_deterministic_and_does_not_mutate_inputs __
+
+    def _native_module():
+        try:
+>           from . import _native
+E           ImportError: cannot import name '_native' from 'hieplace' (<workspace>/src/hieplace/__init__.py)
+
+src/hieplace/backend.py:157: ImportError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_backend.RefinementContract testMethod=test_refine_is_deterministic_and_does_not_mutate_inputs>
+
+    def test_refine_is_deterministic_and_does_not_mutate_inputs(self):
+        board = small_board(); poses = human_poses(board)
+        saved_board, saved_poses = copy.deepcopy(board), copy.deepcopy(poses)
+        kwargs = dict(clearance=0.2, iterations=1000, seed=81)
+>       first = refine(board, poses, **kwargs)
+
+tests/test_backend.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/backend.py:187: in refine
+    output, trace, accepted = _native_module().refine_raw(*packed.raw_args(), packed.fixed, int(iterations), int(seed))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_module():
+        try:
+            from . import _native
+        except ImportError as exc:
+>           raise RuntimeError("native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native") from exc
+E           RuntimeError: native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native
+
+src/hieplace/backend.py:159: RuntimeError
+___________ RefinementContract.test_refine_rejects_infeasible_start ____________
+
+    def _native_module():
+        try:
+>           from . import _native
+E           ImportError: cannot import name '_native' from 'hieplace' (<workspace>/src/hieplace/__init__.py)
+
+src/hieplace/backend.py:157: ImportError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_backend.RefinementContract testMethod=test_refine_rejects_infeasible_start>
+
+    def test_refine_rejects_infeasible_start(self):
+        with self.assertRaises(ValueError):
+>           refine(small_board(), [(4, 5, 0), (4, 5, 0)], iterations=10)
+
+tests/test_backend.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/backend.py:187: in refine
+    output, trace, accepted = _native_module().refine_raw(*packed.raw_args(), packed.fixed, int(iterations), int(seed))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_module():
+        try:
+            from . import _native
+        except ImportError as exc:
+>           raise RuntimeError("native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native") from exc
+E           RuntimeError: native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native
+
+src/hieplace/backend.py:159: RuntimeError
+_____ RefinementContract.test_zero_iterations_and_no_movable_are_identity ______
+
+    def _native_module():
+        try:
+>           from . import _native
+E           ImportError: cannot import name '_native' from 'hieplace' (<workspace>/src/hieplace/__init__.py)
+
+src/hieplace/backend.py:157: ImportError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_backend.RefinementContract testMethod=test_zero_iterations_and_no_movable_are_identity>
+
+    def test_zero_iterations_and_no_movable_are_identity(self):
+        board = small_board(); poses = human_poses(board)
+>       self.assertEqual([tuple(x) for x in refine(board, poses, iterations=0)["poses"]], poses)
+
+tests/test_backend.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/backend.py:187: in refine
+    output, trace, accepted = _native_module().refine_raw(*packed.raw_args(), packed.fixed, int(iterations), int(seed))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _native_module():
+        try:
+            from . import _native
+        except ImportError as exc:
+>           raise RuntimeError("native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native") from exc
+E           RuntimeError: native backend unavailable; build with `uv sync` or `uv run maturin develop --release` before selecting native
+
+src/hieplace/backend.py:159: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/test_backend.py::EvaluationContract::test_backends_match_on_seeded_random_layouts
+FAILED tests/test_backend.py::EvaluationContract::test_boundary_uses_full_clearance
+FAILED tests/test_backend.py::EvaluationContract::test_clearance_is_required_edge_gap
+FAILED tests/test_backend.py::EvaluationContract::test_different_sides_do_not_collide
+FAILED tests/test_backend.py::EvaluationContract::test_multi_pin_hpwl_and_empty_nets
+FAILED tests/test_backend.py::EvaluationContract::test_obstacles_apply_to_both_sides
+FAILED tests/test_backend.py::EvaluationContract::test_pin_offsets_and_weights_have_hand_computed_value
+FAILED tests/test_backend.py::EvaluationContract::test_quarter_turn_rotates_pins_and_rectangle_together
+FAILED tests/test_backend.py::RefinementContract::test_refine_improves_cost_preserves_fixed_and_legality
+FAILED tests/test_backend.py::RefinementContract::test_refine_is_deterministic_and_does_not_mutate_inputs
+FAILED tests/test_backend.py::RefinementContract::test_refine_rejects_infeasible_start
+FAILED tests/test_backend.py::RefinementContract::test_zero_iterations_and_no_movable_are_identity
+12 failed, 3 passed in 0.15s

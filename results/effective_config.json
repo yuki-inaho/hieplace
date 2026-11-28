@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "seeds": [
+    11,
+    23,
+    37,
+    51,
+    73
+  ],
+  "figure_seed": 11,
+  "boards": [
+    "hdmi-edid-debug-board",
+    "pmod-i3c-sensor-board",
+    "synthetic_core_27"
+  ],
+  "clearance_mm": 0.0,
+  "local_iterations": 60000,
+  "milp_time_limit_s": 5.0,
+  "milp_relative_gap": 0.01,
+  "free_pair_limit": 24,
+  "alignment_cell_mm": 8.0,
+  "alignment_tolerance_mm": 0.15,
+  "alignment_cost_allowance": 1.01,
+  "direct_milp_board": "synthetic_core_27",
+  "direct_milp_time_limit_s": 5.0,
+  "flat_time_match": true,
+  "flat_batch_iterations": 60000,
+  "flat_max_rounds": 1000,
+  "description": "All-net pin HPWL; inferred net weights 3/1; fixed sides; equal-local-trials and elapsed-time-matched native controls, with actual budgets retained."
+}

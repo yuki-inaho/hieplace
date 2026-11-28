@@ -1,0 +1,4 @@
+{
+  "status": "superseded",
+  "reason": "Synthetic designed reference had overlapping corner rectangles; corrected after failing regression. This is not the final reported experiment. Public source boards were unaffected."
+}

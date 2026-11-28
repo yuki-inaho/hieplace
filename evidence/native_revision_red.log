@@ -1,0 +1,21 @@
+..............F                                                          [100%]
+=================================== FAILURES ===================================
+_____ RefinementContract.test_zero_iterations_and_no_movable_are_identity ______
+
+self = <test_backend.RefinementContract testMethod=test_zero_iterations_and_no_movable_are_identity>
+
+    def test_zero_iterations_and_no_movable_are_identity(self):
+        board = small_board(); poses = human_poses(board)
+        self.assertEqual([tuple(x) for x in refine(board, poses, iterations=0)["poses"]], poses)
+        for component in board["components"]:
+            component["fixed"] = True
+        value = refine(board, poses, iterations=100)
+        self.assertEqual([tuple(x) for x in value["poses"]], poses)
+        self.assertEqual(value["accepted"], 0)
+>       self.assertEqual(value["attempted"], 0)
+E       AssertionError: 100 != 0
+
+tests/test_backend.py:178: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_backend.py::RefinementContract::test_zero_iterations_and_no_movable_are_identity
+1 failed, 14 passed in 0.03s

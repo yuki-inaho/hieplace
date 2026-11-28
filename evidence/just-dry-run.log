@@ -1,0 +1,9 @@
+uv run --locked pytest
+uv run --locked hieplace verify --results results
+uv run --locked hieplace report --results results
+uv run --locked hieplace export --results results --pcbnew-python /usr/bin/python3
+uv run --locked hieplace replay --results results --board pmod-i3c-sensor-board --seed 11
+uv run --locked python data/prepare.py
+uv run --locked hieplace benchmark --config experiments.toml --out results
+uv run --locked ruff check src tests scripts data
+uv sync --locked

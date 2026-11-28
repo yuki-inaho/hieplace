@@ -1,0 +1,15 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "native_version": "0.1.0",
+  "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+  "pyo3": "0.23.5",
+  "native_module": "_native.abi3.so",
+  "files": {
+    "rust/Cargo.toml": "b78fc33bf747e5bf39e538874ee628193c315d0f842c0b7e6abe6ef73049d7e8",
+    "rust/Cargo.lock": "39a0455059a6857c50ec1863cc24e3feb8b6c0de1fcb2de1d8c034292885ad1e",
+    "rust/src/lib.rs": "714ccc56d6342d85924203d5a5b6a0910e069fc3f48b33887fdf3a2b8423bde3",
+    "src/hieplace/backend.py": "b4c101c3d8ec7af544da486653cf6cb27a717b99606596ccf33b693cc199fcfb",
+    "tests/test_backend.py": "7823acaa84d3b07b2eefb9fa39ae747d240431baa2de7ef0af9f09d10a1597f9"
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "board": "hdmi-edid-debug-board",
+    "pins_checked": 401,
+    "max_position_error_mm": 4.0194366942304644e-14,
+    "oracle": "KiCad pcbnew 9.0.2+dfsg-1"
+  },
+  {
+    "board": "pmod-i3c-sensor-board",
+    "pins_checked": 211,
+    "max_position_error_mm": 3.1776437161565096e-14,
+    "oracle": "KiCad pcbnew 9.0.2+dfsg-1"
+  }
+]

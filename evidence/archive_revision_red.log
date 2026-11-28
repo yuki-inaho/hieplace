@@ -1,0 +1,196 @@
+...............FFF                                                       [100%]
+=================================== FAILURES ===================================
+_ test_unpack_rejects_drive_paths_before_manifest_validation[hieplace_repro/C:/escaped] _
+
+tmp_path = PosixPath('<pytest>/test_unpack_rejects_drive_path0')
+member_name = 'hieplace_repro/C:/escaped'
+
+    @pytest.mark.parametrize(
+        "member_name", ["hieplace_repro/C:/escaped", "hieplace_repro/sub/C:escaped"]
+    )
+    def test_unpack_rejects_drive_paths_before_manifest_validation(tmp_path, member_name):
+        archive = tmp_path / "attack.tar.zst"
+        write_members(archive, [(tarfile.TarInfo(member_name), b"untrusted")])
+        with pytest.raises(ValueError, match="path"):
+>           unpack_archive(archive, tmp_path / "restored")
+
+tests/test_archive.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/archive.py:274: in unpack_archive
+    payload, manifest = _read_checked_payload(archive)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+archive_path = PosixPath('<pytest>/test_unpack_rejects_drive_path0/attack.tar.zst')
+
+    def _read_checked_payload(archive_path: Path) -> tuple[dict[str, bytes], bytes]:
+        try:
+            with archive_path.open("rb") as source:
+                with zstd.ZstdDecompressor().stream_reader(source, read_across_frames=True) as decoded:
+                    raw = decoded.read(_MAX_ARCHIVE_BYTES + 1)
+            if len(raw) > _MAX_ARCHIVE_BYTES:
+                raise ValueError("decompressed archive exceeds size limit")
+            entries: dict[str, bytes] = {}
+            with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as archive:
+                for info in archive:
+                    relative = _safe_member_name(info.name)
+                    if info.type not in (tarfile.REGTYPE, tarfile.AREGTYPE):
+                        raise ValueError("archive members must be regular files; links are forbidden")
+                    if relative in entries:
+                        raise ValueError(f"duplicate archive member: {relative}")
+                    if info.size < 0 or info.size > _MAX_FILE_BYTES:
+                        raise ValueError(f"archive member exceeds size limit: {relative}")
+                    if len(entries) >= _MAX_MEMBERS:
+                        raise ValueError("archive has too many members")
+                    source = archive.extractfile(info)
+                    if source is None:
+                        raise ValueError(f"unreadable archive member: {relative}")
+                    content = source.read()
+                    if len(content) != info.size:
+                        raise ValueError(f"truncated archive member: {relative}")
+                    entries[relative] = content
+                if any(raw[archive.offset :]):
+                    raise ValueError("unexpected nonzero trailing archive data")
+        except (zstd.ZstdError, tarfile.TarError, EOFError) as exc:
+            raise ValueError(f"invalid tar.zst archive: {exc}") from exc
+        manifest = entries.pop(_MANIFEST, None)
+        if manifest is None:
+>           raise ValueError("archive is missing SHA256SUMS manifest")
+E           ValueError: archive is missing SHA256SUMS manifest
+
+src/hieplace/archive.py:236: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('<pytest>/test_unpack_rejects_drive_path0')
+member_name = 'hieplace_repro/C:/escaped'
+
+    @pytest.mark.parametrize(
+        "member_name", ["hieplace_repro/C:/escaped", "hieplace_repro/sub/C:escaped"]
+    )
+    def test_unpack_rejects_drive_paths_before_manifest_validation(tmp_path, member_name):
+        archive = tmp_path / "attack.tar.zst"
+        write_members(archive, [(tarfile.TarInfo(member_name), b"untrusted")])
+>       with pytest.raises(ValueError, match="path"):
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'path'
+E        Input: 'archive is missing SHA256SUMS manifest'
+
+tests/test_archive.py:198: AssertionError
+_ test_unpack_rejects_drive_paths_before_manifest_validation[hieplace_repro/sub/C:escaped] _
+
+tmp_path = PosixPath('<pytest>/test_unpack_rejects_drive_path1')
+member_name = 'hieplace_repro/sub/C:escaped'
+
+    @pytest.mark.parametrize(
+        "member_name", ["hieplace_repro/C:/escaped", "hieplace_repro/sub/C:escaped"]
+    )
+    def test_unpack_rejects_drive_paths_before_manifest_validation(tmp_path, member_name):
+        archive = tmp_path / "attack.tar.zst"
+        write_members(archive, [(tarfile.TarInfo(member_name), b"untrusted")])
+        with pytest.raises(ValueError, match="path"):
+>           unpack_archive(archive, tmp_path / "restored")
+
+tests/test_archive.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/archive.py:274: in unpack_archive
+    payload, manifest = _read_checked_payload(archive)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+archive_path = PosixPath('<pytest>/test_unpack_rejects_drive_path1/attack.tar.zst')
+
+    def _read_checked_payload(archive_path: Path) -> tuple[dict[str, bytes], bytes]:
+        try:
+            with archive_path.open("rb") as source:
+                with zstd.ZstdDecompressor().stream_reader(source, read_across_frames=True) as decoded:
+                    raw = decoded.read(_MAX_ARCHIVE_BYTES + 1)
+            if len(raw) > _MAX_ARCHIVE_BYTES:
+                raise ValueError("decompressed archive exceeds size limit")
+            entries: dict[str, bytes] = {}
+            with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as archive:
+                for info in archive:
+                    relative = _safe_member_name(info.name)
+                    if info.type not in (tarfile.REGTYPE, tarfile.AREGTYPE):
+                        raise ValueError("archive members must be regular files; links are forbidden")
+                    if relative in entries:
+                        raise ValueError(f"duplicate archive member: {relative}")
+                    if info.size < 0 or info.size > _MAX_FILE_BYTES:
+                        raise ValueError(f"archive member exceeds size limit: {relative}")
+                    if len(entries) >= _MAX_MEMBERS:
+                        raise ValueError("archive has too many members")
+                    source = archive.extractfile(info)
+                    if source is None:
+                        raise ValueError(f"unreadable archive member: {relative}")
+                    content = source.read()
+                    if len(content) != info.size:
+                        raise ValueError(f"truncated archive member: {relative}")
+                    entries[relative] = content
+                if any(raw[archive.offset :]):
+                    raise ValueError("unexpected nonzero trailing archive data")
+        except (zstd.ZstdError, tarfile.TarError, EOFError) as exc:
+            raise ValueError(f"invalid tar.zst archive: {exc}") from exc
+        manifest = entries.pop(_MANIFEST, None)
+        if manifest is None:
+>           raise ValueError("archive is missing SHA256SUMS manifest")
+E           ValueError: archive is missing SHA256SUMS manifest
+
+src/hieplace/archive.py:236: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('<pytest>/test_unpack_rejects_drive_path1')
+member_name = 'hieplace_repro/sub/C:escaped'
+
+    @pytest.mark.parametrize(
+        "member_name", ["hieplace_repro/C:/escaped", "hieplace_repro/sub/C:escaped"]
+    )
+    def test_unpack_rejects_drive_paths_before_manifest_validation(tmp_path, member_name):
+        archive = tmp_path / "attack.tar.zst"
+        write_members(archive, [(tarfile.TarInfo(member_name), b"untrusted")])
+>       with pytest.raises(ValueError, match="path"):
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'path'
+E        Input: 'archive is missing SHA256SUMS manifest'
+
+tests/test_archive.py:198: AssertionError
+__________ test_unpack_rejects_file_parent_collisions_before_writing ___________
+
+tmp_path = PosixPath('<pytest>/test_unpack_rejects_file_paren0')
+
+    def test_unpack_rejects_file_parent_collisions_before_writing(tmp_path):
+        contents = {"a": b"parent", "a/b": b"child"}
+        manifest = "".join(
+            f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in contents.items()
+        ).encode()
+        contents["SHA256SUMS"] = manifest
+        archive = tmp_path / "attack.tar.zst"
+        write_members(
+            archive,
+            [(tarfile.TarInfo(f"hieplace_repro/{name}"), data) for name, data in contents.items()],
+        )
+        destination = tmp_path / "restored"
+        with pytest.raises(ValueError, match="parent|collision"):
+>           unpack_archive(archive, destination)
+
+tests/test_archive.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/hieplace/archive.py:280: in unpack_archive
+    target.parent.mkdir(parents=True, exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('<pytest>/test_unpack_rejects_file_paren0/restored/hieplace_repro/a')
+mode = 511, parents = True, exist_ok = True
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileExistsError: [Errno 17] File exists: '<pytest>/test_unpack_rejects_file_paren0/restored/hieplace_repro/a'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1311: FileExistsError
+=========================== short test summary info ============================
+FAILED tests/test_archive.py::test_unpack_rejects_drive_paths_before_manifest_validation[hieplace_repro/C:/escaped]
+FAILED tests/test_archive.py::test_unpack_rejects_drive_paths_before_manifest_validation[hieplace_repro/sub/C:escaped]
+FAILED tests/test_archive.py::test_unpack_rejects_file_parent_collisions_before_writing
+3 failed, 15 passed in 0.10s

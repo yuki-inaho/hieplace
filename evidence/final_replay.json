@@ -1,0 +1,7 @@
+{
+  "board": "pmod-i3c-sensor-board",
+  "seed": 11,
+  "max_pose_error": 0.0,
+  "rounds": 58,
+  "status": "passed"
+}

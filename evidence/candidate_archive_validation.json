@@ -1,0 +1,21 @@
+{
+  "archive": {
+    "archive": "<workspace>/tmp/release_candidate.tar.zst",
+    "sha256": "450e8c4ab4c29b61ff12162cea0ad8e962cfd1e4c3e2a8dd5426eb26532fb140",
+    "size_bytes": 8736964,
+    "payload_files": 181,
+    "source_bytes": 42957265,
+    "format": "tar.zst",
+    "prefix": "hieplace_repro/",
+    "compression_level": 12,
+    "fixed_mtime": 1795824000,
+    "manifest_sha256": "2fc856befff7bb7b4bfc2878eeab3855b4bbf346dc899eac5f1076b12c5e91f1"
+  },
+  "restore": {
+    "destination": "<workspace>/tmp/clean_restore",
+    "root": "<workspace>/tmp/clean_restore/hieplace_repro",
+    "verified_files": 181,
+    "sha256": "450e8c4ab4c29b61ff12162cea0ad8e962cfd1e4c3e2a8dd5426eb26532fb140",
+    "manifest_sha256": "2fc856befff7bb7b4bfc2878eeab3855b4bbf346dc899eac5f1076b12c5e91f1"
+  }
+}

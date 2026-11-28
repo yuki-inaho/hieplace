@@ -1,0 +1,531 @@
+{
+  "geometry": [
+    {
+      "name": "hdmi-edid-debug-board",
+      "components": 104,
+      "nets": 95,
+      "pins": 401,
+      "side_counts": {
+        "front": 100,
+        "back": 4
+      },
+      "fixed_count": 20,
+      "width_mm": 55.0,
+      "height_mm": 45.0,
+      "density_by_side": {
+        "front": 0.41057706666666727,
+        "back": 0.06013737373737405
+      },
+      "outside_refs": [],
+      "spacing_violations_by_clearance_mm": {
+        "0.0": [],
+        "0.1": [
+          {
+            "refs": [
+              "C17",
+              "FB3"
+            ],
+            "penetration_mm": 0.02999999999997849,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R18",
+              "FB3"
+            ],
+            "penetration_mm": 0.05000000000001714,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "U2",
+              "C8"
+            ],
+            "penetration_mm": 0.005000000000001226,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "J2",
+              "D12"
+            ],
+            "penetration_mm": 0.06250100000000325,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "TP7",
+              "R21"
+            ],
+            "penetration_mm": 0.006999999999982354,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "D9",
+              "D1"
+            ],
+            "penetration_mm": 0.03000000000000691,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "D9",
+              "D8"
+            ],
+            "penetration_mm": 0.08000000000001828,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "U3",
+              "C5"
+            ],
+            "penetration_mm": 0.019999999999987583,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "C21",
+              "C17"
+            ],
+            "penetration_mm": 0.039999999999997815,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "D3",
+              "C2"
+            ],
+            "penetration_mm": 0.025000000000011458,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R17",
+              "R16"
+            ],
+            "penetration_mm": 0.039999999999997815,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "FB2",
+              "C2"
+            ],
+            "penetration_mm": 0.025000000000011458,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "C18",
+              "C22"
+            ],
+            "penetration_mm": 0.039999999999997815,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "D14",
+              "D15"
+            ],
+            "penetration_mm": 0.08000000000001828,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "C1",
+              "FB1"
+            ],
+            "penetration_mm": 0.02449999999999486,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "C12",
+              "C13"
+            ],
+            "penetration_mm": 0.10000000000002851,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "C10",
+              "C16"
+            ],
+            "penetration_mm": 0.00800000000001555,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R12",
+              "D11"
+            ],
+            "penetration_mm": 0.042000000000007365,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "U5",
+              "C20"
+            ],
+            "penetration_mm": 0.020999999999991914,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R20",
+              "R19"
+            ],
+            "penetration_mm": 0.039999999999997815,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R20",
+              "R21"
+            ],
+            "penetration_mm": 0.039999999999997815,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R27",
+              "D19"
+            ],
+            "penetration_mm": 0.042000000000007365,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R1",
+              "D2"
+            ],
+            "penetration_mm": 0.042000000000007365,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "C6",
+              "U3"
+            ],
+            "penetration_mm": 0.020000000000016005,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "D18",
+              "R25"
+            ],
+            "penetration_mm": 0.042000000000007365,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "FB4",
+              "C22"
+            ],
+            "penetration_mm": 0.039999999999997815,
+            "both_fixed": false
+          }
+        ]
+      },
+      "dnp_exclusions": [
+        "R4",
+        "R2",
+        "R8",
+        "R6"
+      ],
+      "clipped_refs": [
+        "J5",
+        "J1",
+        "J4"
+      ]
+    },
+    {
+      "name": "pmod-i3c-sensor-board",
+      "components": 83,
+      "nets": 48,
+      "pins": 211,
+      "side_counts": {
+        "front": 68,
+        "back": 15
+      },
+      "fixed_count": 20,
+      "width_mm": 33.02000000000001,
+      "height_mm": 20.319999999999993,
+      "density_by_side": {
+        "front": 0.4687000720155296,
+        "back": 0.050732793773279224
+      },
+      "outside_refs": [],
+      "spacing_violations_by_clearance_mm": {
+        "0.0": [],
+        "0.1": [
+          {
+            "refs": [
+              "R31",
+              "R30"
+            ],
+            "penetration_mm": 0.07500000000000862,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "F2",
+              "R6"
+            ],
+            "penetration_mm": 0.01592499999998731,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "D3",
+              "R60"
+            ],
+            "penetration_mm": 0.0014939999999996623,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "Q4",
+              "R21"
+            ],
+            "penetration_mm": 0.025699000000008798,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R19",
+              "Q4"
+            ],
+            "penetration_mm": 0.04466099999999651,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R34",
+              "R33"
+            ],
+            "penetration_mm": 0.07500000000000862,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "U6",
+              "R60"
+            ],
+            "penetration_mm": 0.028999999999973713,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R20",
+              "R21"
+            ],
+            "penetration_mm": 0.01499999999999213,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "U2",
+              "R3"
+            ],
+            "penetration_mm": 0.020000000000016005,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R22",
+              "R24"
+            ],
+            "penetration_mm": 0.015000000000020552,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "C9",
+              "Q5"
+            ],
+            "penetration_mm": 0.002622000000008118,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R10",
+              "R20"
+            ],
+            "penetration_mm": 0.055861999999996304,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R10",
+              "R9"
+            ],
+            "penetration_mm": 0.022834000000023114,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R28",
+              "D2"
+            ],
+            "penetration_mm": 0.01499999999999213,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R25",
+              "R24"
+            ],
+            "penetration_mm": 0.005184999999988893,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "Q3",
+              "R24"
+            ],
+            "penetration_mm": 0.013000000000011003,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "Q3",
+              "R22"
+            ],
+            "penetration_mm": 0.03209799999999641,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "Q3",
+              "R25"
+            ],
+            "penetration_mm": 0.023000000000001908,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R23",
+              "R9"
+            ],
+            "penetration_mm": 0.021811000000019565,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R23",
+              "R10"
+            ],
+            "penetration_mm": 0.020476999999991197,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R37",
+              "R36"
+            ],
+            "penetration_mm": 0.08000000000000407,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "U3",
+              "C4"
+            ],
+            "penetration_mm": 0.022198999999992086,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "U1",
+              "R29"
+            ],
+            "penetration_mm": 0.022277999999998688,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "U1",
+              "R26"
+            ],
+            "penetration_mm": 0.012277999999993572,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "U1",
+              "R17"
+            ],
+            "penetration_mm": 0.0022780000000026668,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "C1",
+              "U1"
+            ],
+            "penetration_mm": 0.029451000000000338,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "R11",
+              "TP3"
+            ],
+            "penetration_mm": 0.04499999999999327,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "C7",
+              "R60"
+            ],
+            "penetration_mm": 0.015000000000020552,
+            "both_fixed": false
+          },
+          {
+            "refs": [
+              "C7",
+              "D3"
+            ],
+            "penetration_mm": 0.011494000000004778,
+            "both_fixed": false
+          }
+        ]
+      },
+      "dnp_exclusions": [
+        "R1",
+        "R8",
+        "R2",
+        "R7",
+        "R27",
+        "R13",
+        "R55",
+        "R16",
+        "R14",
+        "C10",
+        "R18"
+      ],
+      "clipped_refs": [
+        "J3"
+      ]
+    }
+  ],
+  "oracle": [
+    {
+      "board": "hdmi-edid-debug-board",
+      "pins_checked": 401,
+      "max_position_error_mm": 4.0194366942304644e-14,
+      "oracle": "KiCad pcbnew 9.0.2+dfsg-1"
+    },
+    {
+      "board": "pmod-i3c-sensor-board",
+      "pins_checked": 211,
+      "max_position_error_mm": 3.1776437161565096e-14,
+      "oracle": "KiCad pcbnew 9.0.2+dfsg-1"
+    }
+  ]
+}

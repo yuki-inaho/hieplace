@@ -1,0 +1,1137 @@
+{
+  "schema_version": 1,
+  "name": "synthetic_core_27",
+  "width": 60.0,
+  "height": 44.0,
+  "components": [
+    {
+      "ref": "J1",
+      "x": 4.0,
+      "y": 22.0,
+      "width": 4.0,
+      "height": 12.0,
+      "rotation": 0,
+      "side": "front",
+      "fixed": true,
+      "kind": "connector"
+    },
+    {
+      "ref": "J2",
+      "x": 56.0,
+      "y": 22.0,
+      "width": 4.0,
+      "height": 12.0,
+      "rotation": 0,
+      "side": "front",
+      "fixed": true,
+      "kind": "connector"
+    },
+    {
+      "ref": "U1",
+      "x": 30.0,
+      "y": 22.0,
+      "width": 8.0,
+      "height": 8.0,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "core"
+    },
+    {
+      "ref": "R1",
+      "x": 25.5,
+      "y": 28.0,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R2",
+      "x": 27.3,
+      "y": 28.0,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R3",
+      "x": 29.1,
+      "y": 28.0,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R4",
+      "x": 30.9,
+      "y": 28.0,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R5",
+      "x": 32.7,
+      "y": 28.0,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R6",
+      "x": 34.5,
+      "y": 28.0,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R7",
+      "x": 37.0,
+      "y": 17.5,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R8",
+      "x": 37.0,
+      "y": 19.3,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R9",
+      "x": 37.0,
+      "y": 21.1,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R10",
+      "x": 37.0,
+      "y": 22.9,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R11",
+      "x": 37.0,
+      "y": 24.7,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R12",
+      "x": 37.0,
+      "y": 26.5,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R13",
+      "x": 25.5,
+      "y": 16.0,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R14",
+      "x": 27.3,
+      "y": 16.0,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R15",
+      "x": 29.1,
+      "y": 16.0,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R16",
+      "x": 30.9,
+      "y": 16.0,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R17",
+      "x": 32.7,
+      "y": 16.0,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R18",
+      "x": 34.5,
+      "y": 16.0,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R19",
+      "x": 23.0,
+      "y": 17.5,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R20",
+      "x": 23.0,
+      "y": 19.3,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R21",
+      "x": 23.0,
+      "y": 21.1,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R22",
+      "x": 23.0,
+      "y": 22.9,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R23",
+      "x": 23.0,
+      "y": 24.7,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    },
+    {
+      "ref": "R24",
+      "x": 23.0,
+      "y": 26.5,
+      "width": 1.6,
+      "height": 0.9,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive"
+    }
+  ],
+  "nets": [
+    {
+      "name": "SIGNAL_0_0",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          -1.8,
+          3.8
+        ],
+        [
+          3,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_0_0",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          0,
+          0.0,
+          -4.5
+        ],
+        [
+          3,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_0_1",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          -1.08,
+          3.8
+        ],
+        [
+          4,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_0_1",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          0,
+          0.0,
+          -2.7
+        ],
+        [
+          4,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_0_2",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          -0.36000000000000004,
+          3.8
+        ],
+        [
+          5,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_0_2",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          0,
+          0.0,
+          -0.9
+        ],
+        [
+          5,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_0_3",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          0.36000000000000004,
+          3.8
+        ],
+        [
+          6,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_0_3",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          0,
+          0.0,
+          0.9
+        ],
+        [
+          6,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_0_4",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          1.08,
+          3.8
+        ],
+        [
+          7,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_0_4",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          0,
+          0.0,
+          2.7
+        ],
+        [
+          7,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_0_5",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          1.8,
+          3.8
+        ],
+        [
+          8,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_0_5",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          0,
+          0.0,
+          4.5
+        ],
+        [
+          8,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_1_0",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          3.8,
+          -1.8
+        ],
+        [
+          9,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_1_0",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          1,
+          0.0,
+          -4.5
+        ],
+        [
+          9,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_1_1",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          3.8,
+          -1.08
+        ],
+        [
+          10,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_1_1",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          1,
+          0.0,
+          -2.7
+        ],
+        [
+          10,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_1_2",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          3.8,
+          -0.36000000000000004
+        ],
+        [
+          11,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_1_2",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          1,
+          0.0,
+          -0.9
+        ],
+        [
+          11,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_1_3",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          3.8,
+          0.36000000000000004
+        ],
+        [
+          12,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_1_3",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          1,
+          0.0,
+          0.9
+        ],
+        [
+          12,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_1_4",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          3.8,
+          1.08
+        ],
+        [
+          13,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_1_4",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          1,
+          0.0,
+          2.7
+        ],
+        [
+          13,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_1_5",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          3.8,
+          1.8
+        ],
+        [
+          14,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_1_5",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          1,
+          0.0,
+          4.5
+        ],
+        [
+          14,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_2_0",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          -1.8,
+          -3.8
+        ],
+        [
+          15,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_2_0",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          1,
+          0.0,
+          -4.5
+        ],
+        [
+          15,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_2_1",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          -1.08,
+          -3.8
+        ],
+        [
+          16,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_2_1",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          1,
+          0.0,
+          -2.7
+        ],
+        [
+          16,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_2_2",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          -0.36000000000000004,
+          -3.8
+        ],
+        [
+          17,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_2_2",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          1,
+          0.0,
+          -0.9
+        ],
+        [
+          17,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_2_3",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          0.36000000000000004,
+          -3.8
+        ],
+        [
+          18,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_2_3",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          1,
+          0.0,
+          0.9
+        ],
+        [
+          18,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_2_4",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          1.08,
+          -3.8
+        ],
+        [
+          19,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_2_4",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          1,
+          0.0,
+          2.7
+        ],
+        [
+          19,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_2_5",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          1.8,
+          -3.8
+        ],
+        [
+          20,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_2_5",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          1,
+          0.0,
+          4.5
+        ],
+        [
+          20,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_3_0",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          -3.8,
+          -1.8
+        ],
+        [
+          21,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_3_0",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          0,
+          0.0,
+          -4.5
+        ],
+        [
+          21,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_3_1",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          -3.8,
+          -1.08
+        ],
+        [
+          22,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_3_1",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          0,
+          0.0,
+          -2.7
+        ],
+        [
+          22,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_3_2",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          -3.8,
+          -0.36000000000000004
+        ],
+        [
+          23,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_3_2",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          0,
+          0.0,
+          -0.9
+        ],
+        [
+          23,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_3_3",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          -3.8,
+          0.36000000000000004
+        ],
+        [
+          24,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_3_3",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          0,
+          0.0,
+          0.9
+        ],
+        [
+          24,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_3_4",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          -3.8,
+          1.08
+        ],
+        [
+          25,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_3_4",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          0,
+          0.0,
+          2.7
+        ],
+        [
+          25,
+          0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "SIGNAL_3_5",
+      "weight": 3.0,
+      "priority": true,
+      "pins": [
+        [
+          2,
+          -3.8,
+          1.8
+        ],
+        [
+          26,
+          -0.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "PORT_3_5",
+      "weight": 1.0,
+      "priority": false,
+      "pins": [
+        [
+          0,
+          0.0,
+          4.5
+        ],
+        [
+          26,
+          0.5,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "obstacles": [
+    [
+      5.0,
+      5.0,
+      6.0,
+      6.0
+    ]
+  ],
+  "source": {
+    "type": "synthetic",
+    "description": "Designed reference; not a human PCB",
+    "units": "mm",
+    "license": "MIT"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "runs": [
+    {
+      "board": "hdmi-edid-debug-board",
+      "seed": 11,
+      "path": "runs/hdmi-edid-debug-board_seed11.json"
+    },
+    {
+      "board": "hdmi-edid-debug-board",
+      "seed": 23,
+      "path": "runs/hdmi-edid-debug-board_seed23.json"
+    },
+    {
+      "board": "hdmi-edid-debug-board",
+      "seed": 37,
+      "path": "runs/hdmi-edid-debug-board_seed37.json"
+    },
+    {
+      "board": "hdmi-edid-debug-board",
+      "seed": 51,
+      "path": "runs/hdmi-edid-debug-board_seed51.json"
+    },
+    {
+      "board": "hdmi-edid-debug-board",
+      "seed": 73,
+      "path": "runs/hdmi-edid-debug-board_seed73.json"
+    },
+    {
+      "board": "pmod-i3c-sensor-board",
+      "seed": 11,
+      "path": "runs/pmod-i3c-sensor-board_seed11.json"
+    },
+    {
+      "board": "pmod-i3c-sensor-board",
+      "seed": 23,
+      "path": "runs/pmod-i3c-sensor-board_seed23.json"
+    },
+    {
+      "board": "pmod-i3c-sensor-board",
+      "seed": 37,
+      "path": "runs/pmod-i3c-sensor-board_seed37.json"
+    },
+    {
+      "board": "pmod-i3c-sensor-board",
+      "seed": 51,
+      "path": "runs/pmod-i3c-sensor-board_seed51.json"
+    },
+    {
+      "board": "pmod-i3c-sensor-board",
+      "seed": 73,
+      "path": "runs/pmod-i3c-sensor-board_seed73.json"
+    },
+    {
+      "board": "synthetic_core_27",
+      "seed": 11,
+      "path": "runs/synthetic_core_27_seed11.json"
+    },
+    {
+      "board": "synthetic_core_27",
+      "seed": 23,
+      "path": "runs/synthetic_core_27_seed23.json"
+    },
+    {
+      "board": "synthetic_core_27",
+      "seed": 37,
+      "path": "runs/synthetic_core_27_seed37.json"
+    },
+    {
+      "board": "synthetic_core_27",
+      "seed": 51,
+      "path": "runs/synthetic_core_27_seed51.json"
+    },
+    {
+      "board": "synthetic_core_27",
+      "seed": 73,
+      "path": "runs/synthetic_core_27_seed73.json"
+    }
+  ],
+  "runtime_s": 51.660903685999074,
+  "config_sha256": "7f9cfc0707d736407f5ec2d7c16e1b303f42863fc7f08b3f2f6743f1d864ec5a",
+  "effective_config": {
+    "schema_version": 1,
+    "seeds": [
+      11,
+      23,
+      37,
+      51,
+      73
+    ],
+    "figure_seed": 11,
+    "boards": [
+      "hdmi-edid-debug-board",
+      "pmod-i3c-sensor-board",
+      "synthetic_core_27"
+    ],
+    "clearance_mm": 0.0,
+    "local_iterations": 60000,
+    "milp_time_limit_s": 5.0,
+    "milp_relative_gap": 0.01,
+    "free_pair_limit": 24,
+    "alignment_cell_mm": 8.0,
+    "alignment_tolerance_mm": 0.15,
+    "alignment_cost_allowance": 1.01,
+    "direct_milp_board": "synthetic_core_27",
+    "direct_milp_time_limit_s": 5.0,
+    "flat_time_match": true,
+    "flat_batch_iterations": 60000,
+    "flat_max_rounds": 1000,
+    "description": "All-net pin HPWL; inferred net weights 3/1; fixed sides; equal-local-trials and elapsed-time-matched native controls, with actual budgets retained."
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "processor": "",
+  "machine": "x86_64",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.3",
+    "maturin": "1.8.6",
+    "pytest": "8.3.5"
+  },
+  "source_sha256": {
+    "src/hieplace/visualize.py": "09b3a709e26e819a20df3ac5cf507f096d907bfc295a2892044252dc737ca8df",
+    "src/hieplace/model.py": "cb3605c5eb899f63e20c930d34bf1e8d087e0b192549c24b46a86729d2ea569d",
+    "src/hieplace/benchmark.py": "48d402c0a4e45785dc27ca68837af3d7841d1126da68eb903973f5cbbd3087aa",
+    "src/hieplace/__init__.py": "b3c1260b218c5de2a66bd0e4ec2d86dbefd2f8447bf7a239aca778ccbbe99ed4",
+    "src/hieplace/backend.py": "b4c101c3d8ec7af544da486653cf6cb27a717b99606596ccf33b693cc199fcfb",
+    "src/hieplace/kicad_export.py": "98bdf42d2a06c1fc2b75224e3beb1475e7b3abf27c074ae3652010ae0102a5e8",
+    "src/hieplace/connectivity.py": "84f42cfb016f51e66d032d1e54ed5704225d3b2cb43715305b12765fb82ac8c2",
+    "src/hieplace/metrics.py": "d8e574a7013010b096bd0f8d14d96e08065298a5d43cb9f6612aa03909fa60ce",
+    "src/hieplace/report.py": "3285d7827f1dee9d6bc12b5ef093028e4f5b7e6a1db60d3acbbc6159d5206cf4",
+    "src/hieplace/kicad.py": "78643ad11d453d4a9e065259e88e46787105b2ae7d7b943cd887487c48db23c1",
+    "src/hieplace/cli.py": "09caa71c538f365c927e4406b8830a0211e36ed34b772e9f639b15382dacfc1a",
+    "src/hieplace/placement.py": "015cabd5a964712901be5eac23f9cfa86cc0650fb415ed196dea5dee30ae8ce0",
+    "src/hieplace/archive.py": "c83a5da71fbfbc85e91fa63c34f568f4ff00618358870289084d7501ff1e3692",
+    "rust/src/lib.rs": "714ccc56d6342d85924203d5a5b6a0910e069fc3f48b33887fdf3a2b8423bde3"
+  },
+  "inputs_sha256": {
+    "synthetic_core_27.json": "df7c00a9a36554ec58351f398016d644d78c1c9b557a891af6282721748625da",
+    "pmod-i3c-sensor-board.json": "aebcdca35246f1be330081bcb6109812fb29a10a2c70d0e64a58c1727e46f1f4",
+    "hdmi-edid-debug-board.json": "3fad9f709eae50c3407290709c28de4038af8cd38e1b4aa31304d5c0e34d7231"
+  },
+  "notes": [
+    "Human design time is unmeasured.",
+    "Timing excludes import, random packing and drawing for both optimizer controls.",
+    "Flat time-matched runs stop after a complete native batch and can overshoot the target.",
+    "Replay exact native workload using recorded calls; elapsed time is hardware-dependent.",
+    "Direct MILP has two rotation choices per body; local refinement has four."
+  ]
+}

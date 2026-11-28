@@ -1,0 +1,14 @@
+{
+  "tests_passed": 63,
+  "restored_tests_passed": 63,
+  "measured_rows": 79,
+  "legal_rows": 79,
+  "metric_recomputation_max_error": 0.0,
+  "native_replay_pose_error": 0.0,
+  "exported_boards": 6,
+  "export_max_pin_error_mm": 1.4142135688511409e-06,
+  "source_unchanged": true,
+  "rendered_images_visually_inspected": true,
+  "paper_equivalent_performance": "not_verified",
+  "platform_scope": "Linux x86_64; Python 3.12.14; Rust 1.85.1; KiCad 9.0.2"
+}

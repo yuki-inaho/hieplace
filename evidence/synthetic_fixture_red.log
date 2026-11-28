@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_designed_reference_is_itself_a_legal_baseline ______________
+
+    def test_designed_reference_is_itself_a_legal_baseline():
+        board = make_synthetic()
+>       assert is_legal(board, human_poses(board), 0.1)
+E       AssertionError: assert False
+E        +  where False = is_legal({'components': [{'fixed': True, 'height': 12.0, 'kind': 'connector', 'ref': 'J1', ...}, {'fixed': True, 'height': 12.0...ght': 3.0}, {'name': 'PORT_0_2', 'pins': [[0, 0.0, -0.9], [5, 0.5, 0.0]], 'priority': False, 'weight': 1.0}, ...], ...}, array([[ 4.  , 22.  ,  0.  ],\n       [56.  , 22.  ,  0.  ],\n       [30.  , 22.  ,  0.  ],\n       [23.75, 28.  ,  0.  ]...      [23.  , 20.75,  0.  ],\n       [23.  , 23.25,  0.  ],\n       [23.  , 25.75,  0.  ],\n       [23.  , 28.25,  0.  ]]), 0.1)
+E        +    where array([[ 4.  , 22.  ,  0.  ],\n       [56.  , 22.  ,  0.  ],\n       [30.  , 22.  ,  0.  ],\n       [23.75, 28.  ,  0.  ]...      [23.  , 20.75,  0.  ],\n       [23.  , 23.25,  0.  ],\n       [23.  , 25.75,  0.  ],\n       [23.  , 28.25,  0.  ]]) = human_poses({'components': [{'fixed': True, 'height': 12.0, 'kind': 'connector', 'ref': 'J1', ...}, {'fixed': True, 'height': 12.0...ght': 3.0}, {'name': 'PORT_0_2', 'pins': [[0, 0.0, -0.9], [5, 0.5, 0.0]], 'priority': False, 'weight': 1.0}, ...], ...})
+
+tests/test_placement.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_placement.py::test_designed_reference_is_itself_a_legal_baseline
+1 failed in 0.30s

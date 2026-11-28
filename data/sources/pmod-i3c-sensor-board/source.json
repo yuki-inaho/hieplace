@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/antmicro/pmod-i3c-sensor-board",
+  "commit": "5ee5d34ff918422fe7af59f7ffdc9d4bdabf18a7",
+  "files": [
+    {
+      "path": "pmod-i3c-sensor-board.kicad_pcb",
+      "url": "https://raw.githubusercontent.com/antmicro/pmod-i3c-sensor-board/5ee5d34ff918422fe7af59f7ffdc9d4bdabf18a7/pmod-i3c-sensor-board.kicad_pcb",
+      "sha256": "46b3d94b4574a698f273c4324e7b5a5bcb1779663b037b6bdecfe43bc2017b74",
+      "bytes": 3092547
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/antmicro/pmod-i3c-sensor-board/5ee5d34ff918422fe7af59f7ffdc9d4bdabf18a7/LICENSE",
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+      "bytes": 11358
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/antmicro/pmod-i3c-sensor-board/5ee5d34ff918422fe7af59f7ffdc9d4bdabf18a7/README.md",
+      "sha256": "c5e79396c7e6568102ca057090f8c56f670768c5f999913c73c45e4134f292f3",
+      "bytes": 1553
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+/dist/
+/build/
+/target/
+/rust/target/
+/SHA256SUMS
+/.serena/
+
+/.venv/
+__pycache__/
+*.py[cod]
+*.so
+*.pyd
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

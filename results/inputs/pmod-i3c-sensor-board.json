@@ -1,0 +1,4955 @@
+{
+  "schema_version": 1,
+  "name": "pmod-i3c-sensor-board",
+  "width": 33.02000000000001,
+  "height": 20.319999999999993,
+  "components": [
+    {
+      "ref": "U5",
+      "x": 29.330000000000013,
+      "y": 7.1499999999999915,
+      "width": 1.2200000000000273,
+      "height": 1.2199999999999989,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:WLP-4_0.82x0.82mm",
+      "pad_count": 4,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        149.33,
+        93.17
+      ],
+      "source_center": [
+        149.33,
+        93.17
+      ]
+    },
+    {
+      "ref": "F1",
+      "x": 14.599999999999994,
+      "y": 10.49499999999999,
+      "width": 1.3000000000000114,
+      "height": 2.5,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:F_0603_1608Metric",
+      "pad_count": 2,
+      "source_angle_deg": -90.0,
+      "source_anchor": [
+        134.6,
+        89.825
+      ],
+      "source_center": [
+        134.6,
+        89.825
+      ]
+    },
+    {
+      "ref": "R30",
+      "x": 24.125,
+      "y": 17.519999999999996,
+      "width": 2.5,
+      "height": 1.3000000000000114,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0603_1608Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        144.125,
+        82.8
+      ],
+      "source_center": [
+        144.125,
+        82.8
+      ]
+    },
+    {
+      "ref": "R21",
+      "x": 17.330000000000013,
+      "y": 13.11999999999999,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        137.33,
+        87.2
+      ],
+      "source_center": [
+        137.33,
+        87.2
+      ]
+    },
+    {
+      "ref": "R12",
+      "x": 19.194999999999993,
+      "y": 10.394999999999996,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        139.195,
+        89.925
+      ],
+      "source_center": [
+        139.195,
+        89.925
+      ]
+    },
+    {
+      "ref": "R33",
+      "x": 25.389999999999986,
+      "y": 11.35499999999999,
+      "width": 2.5,
+      "height": 1.3000000000000114,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0603_1608Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        145.39,
+        88.965
+      ],
+      "source_center": [
+        145.39,
+        88.965
+      ]
+    },
+    {
+      "ref": "R60",
+      "x": 9.77932899999999,
+      "y": 2.799999999999997,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        129.779329,
+        97.52
+      ],
+      "source_center": [
+        129.779329,
+        97.52
+      ]
+    },
+    {
+      "ref": "U7",
+      "x": 8.884999999999991,
+      "y": 10.094499999999996,
+      "width": 1.6000000000000227,
+      "height": 2.9989999999999952,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:USON-10_2.5x1mm_P0.5mm",
+      "pad_count": 10,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        128.885,
+        90.225
+      ],
+      "source_center": [
+        128.885,
+        90.2255
+      ]
+    },
+    {
+      "ref": "R59",
+      "x": 13.395372000000009,
+      "y": 7.614929999999987,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        133.395372,
+        92.70507
+      ],
+      "source_center": [
+        133.395372,
+        92.70507
+      ]
+    },
+    {
+      "ref": "Q2",
+      "x": 14.465001,
+      "y": 17.32358599999999,
+      "width": 1.5,
+      "height": 1.5,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:SOT-963",
+      "pad_count": 6,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        134.465001,
+        82.996414
+      ],
+      "source_center": [
+        134.465001,
+        82.996414
+      ]
+    },
+    {
+      "ref": "R29",
+      "x": 31.819999999999993,
+      "y": 13.879999999999995,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        151.82,
+        86.44
+      ],
+      "source_center": [
+        151.82,
+        86.44
+      ]
+    },
+    {
+      "ref": "D1",
+      "x": 8.679328999999996,
+      "y": 4.907999999999987,
+      "width": 0.8199999999999932,
+      "height": 1.3600000000000136,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:SOD-923",
+      "pad_count": 2,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        128.679329,
+        95.412
+      ],
+      "source_center": [
+        128.679329,
+        95.412
+      ]
+    },
+    {
+      "ref": "J3",
+      "x": 3.8575000000000017,
+      "y": 10.159999999999997,
+      "width": 7.715000000000003,
+      "height": 16.239999999999995,
+      "rotation": 0,
+      "side": "front",
+      "fixed": true,
+      "kind": "connector",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:PinHeader_2x6_P2.54mm_Drill1.1mm_Horizontal",
+      "pad_count": 12,
+      "source_angle_deg": -90.0,
+      "source_anchor": [
+        126.455,
+        83.81
+      ],
+      "source_center": [
+        123.8575,
+        90.16
+      ]
+    },
+    {
+      "ref": "R15",
+      "x": 22.294639999999987,
+      "y": 11.42883599999999,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        142.29464,
+        88.891164
+      ],
+      "source_center": [
+        142.29464,
+        88.891164
+      ]
+    },
+    {
+      "ref": "R31",
+      "x": 24.125,
+      "y": 16.194999999999993,
+      "width": 2.5,
+      "height": 1.3000000000000114,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0603_1608Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        144.125,
+        84.125
+      ],
+      "source_center": [
+        144.125,
+        84.125
+      ]
+    },
+    {
+      "ref": "TP4",
+      "x": 22.580000000000013,
+      "y": 9.849999999999994,
+      "width": 0.9499999999999886,
+      "height": 0.9499999999999886,
+      "rotation": 0,
+      "side": "front",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_0.75mm",
+      "pad_count": 1,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        142.58,
+        90.47
+      ],
+      "source_center": [
+        142.58,
+        90.47
+      ]
+    },
+    {
+      "ref": "TP1",
+      "x": 25.989621,
+      "y": 19.069431999999992,
+      "width": 0.9499999999999886,
+      "height": 0.9499999999999886,
+      "rotation": 0,
+      "side": "front",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_0.75mm",
+      "pad_count": 1,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        145.989621,
+        81.250568
+      ],
+      "source_center": [
+        145.989621,
+        81.250568
+      ]
+    },
+    {
+      "ref": "R36",
+      "x": 25.409999999999997,
+      "y": 6.5249999999999915,
+      "width": 2.5,
+      "height": 1.3000000000000114,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0603_1608Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        145.41,
+        93.795
+      ],
+      "source_center": [
+        145.41,
+        93.795
+      ]
+    },
+    {
+      "ref": "R6",
+      "x": 16.254075,
+      "y": 16.02499999999999,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": -90.0,
+      "source_anchor": [
+        136.254075,
+        84.295
+      ],
+      "source_center": [
+        136.254075,
+        84.295
+      ]
+    },
+    {
+      "ref": "F2",
+      "x": 14.449999999999989,
+      "y": 15.769999999999996,
+      "width": 2.5,
+      "height": 1.3000000000000114,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:F_0603_1608Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        134.45,
+        84.55
+      ],
+      "source_center": [
+        134.45,
+        84.55
+      ]
+    },
+    {
+      "ref": "R3",
+      "x": 14.055000000000007,
+      "y": 13.944999999999993,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        134.055,
+        86.375
+      ],
+      "source_center": [
+        134.055,
+        86.375
+      ]
+    },
+    {
+      "ref": "D3",
+      "x": 9.52932899999999,
+      "y": 1.126493999999994,
+      "width": 2.5,
+      "height": 1.3000000000000114,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:LED_0603_1608Metric_G",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        129.529329,
+        99.193506
+      ],
+      "source_center": [
+        129.529329,
+        99.193506
+      ]
+    },
+    {
+      "ref": "Q4",
+      "x": 19.52430100000001,
+      "y": 12.137835999999993,
+      "width": 2.3899999999999864,
+      "height": 2.219999999999999,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:SOT-563",
+      "pad_count": 6,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        139.519301,
+        88.172164
+      ],
+      "source_center": [
+        139.524301,
+        88.182164
+      ]
+    },
+    {
+      "ref": "C5",
+      "x": 27.710000000000008,
+      "y": 7.179999999999993,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:C_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": -90.0,
+      "source_anchor": [
+        147.71,
+        93.14
+      ],
+      "source_center": [
+        147.71,
+        93.14
+      ]
+    },
+    {
+      "ref": "R19",
+      "x": 21.244640000000004,
+      "y": 11.42883599999999,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        141.24464,
+        88.891164
+      ],
+      "source_center": [
+        141.24464,
+        88.891164
+      ]
+    },
+    {
+      "ref": "R34",
+      "x": 25.389999999999986,
+      "y": 10.029999999999987,
+      "width": 2.5,
+      "height": 1.3000000000000114,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0603_1608Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        145.39,
+        90.29
+      ],
+      "source_center": [
+        145.39,
+        90.29
+      ]
+    },
+    {
+      "ref": "TP3",
+      "x": 20.75,
+      "y": 13.969999999999999,
+      "width": 0.9499999999999886,
+      "height": 0.9499999999999886,
+      "rotation": 0,
+      "side": "front",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_0.75mm",
+      "pad_count": 1,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        140.75,
+        86.35
+      ],
+      "source_center": [
+        140.75,
+        86.35
+      ]
+    },
+    {
+      "ref": "U6",
+      "x": 12.07532900000001,
+      "y": 3.9526599999999945,
+      "width": 3.509999999999991,
+      "height": 3.8000000000000114,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:SOT-23-5",
+      "pad_count": 5,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        132.080329,
+        96.36734
+      ],
+      "source_center": [
+        132.075329,
+        96.36734
+      ]
+    },
+    {
+      "ref": "R20",
+      "x": 17.276245999999986,
+      "y": 14.144999999999996,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        137.276246,
+        86.175
+      ],
+      "source_center": [
+        137.276246,
+        86.175
+      ]
+    },
+    {
+      "ref": "R57",
+      "x": 13.401433999999995,
+      "y": 6.469999999999999,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        133.401434,
+        93.85
+      ],
+      "source_center": [
+        133.401434,
+        93.85
+      ]
+    },
+    {
+      "ref": "C2",
+      "x": 29.355040000000002,
+      "y": 8.90523499999999,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:C_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        149.35504,
+        91.414765
+      ],
+      "source_center": [
+        149.35504,
+        91.414765
+      ]
+    },
+    {
+      "ref": "R24",
+      "x": 17.345,
+      "y": 18.909734999999998,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        137.345,
+        81.410265
+      ],
+      "source_center": [
+        137.345,
+        81.410265
+      ]
+    },
+    {
+      "ref": "U2",
+      "x": 11.800000000000011,
+      "y": 15.157799999999995,
+      "width": 2.5,
+      "height": 2.9099999999999966,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:SOT-353",
+      "pad_count": 5,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        131.8,
+        85.1672
+      ],
+      "source_center": [
+        131.8,
+        85.1622
+      ]
+    },
+    {
+      "ref": "Q5",
+      "x": 9.013598000000002,
+      "y": 7.109999999999985,
+      "width": 2.3100000000000023,
+      "height": 2.219999999999999,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:SOT-523",
+      "pad_count": 3,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        129.018598,
+        93.2
+      ],
+      "source_center": [
+        129.013598,
+        93.21000000000001
+      ]
+    },
+    {
+      "ref": "C4",
+      "x": 10.530000000000001,
+      "y": 12.49499999999999,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:C_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        130.53,
+        87.825
+      ],
+      "source_center": [
+        130.53,
+        87.825
+      ]
+    },
+    {
+      "ref": "R9",
+      "x": 20.64255,
+      "y": 15.577577999999988,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        140.64255,
+        84.742422
+      ],
+      "source_center": [
+        140.64255,
+        84.742422
+      ]
+    },
+    {
+      "ref": "R22",
+      "x": 19.28,
+      "y": 19.36999999999999,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        139.28,
+        80.95
+      ],
+      "source_center": [
+        139.28,
+        80.95
+      ]
+    },
+    {
+      "ref": "R58",
+      "x": 15.930000000000007,
+      "y": 1.4416669999999954,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        135.93,
+        98.878333
+      ],
+      "source_center": [
+        135.93,
+        98.878333
+      ]
+    },
+    {
+      "ref": "R51",
+      "x": 28.090000000000003,
+      "y": 18.61,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        148.09,
+        81.71
+      ],
+      "source_center": [
+        148.09,
+        81.71
+      ]
+    },
+    {
+      "ref": "C9",
+      "x": 10.735975999999994,
+      "y": 7.139989,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:C_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": -90.0,
+      "source_anchor": [
+        130.735976,
+        93.180011
+      ],
+      "source_center": [
+        130.735976,
+        93.180011
+      ]
+    },
+    {
+      "ref": "R10",
+      "x": 19.170384000000013,
+      "y": 15.012753999999987,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        139.170384,
+        85.307246
+      ],
+      "source_center": [
+        139.170384,
+        85.307246
+      ]
+    },
+    {
+      "ref": "R26",
+      "x": 28.909999999999997,
+      "y": 13.86999999999999,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        148.91,
+        86.45
+      ],
+      "source_center": [
+        148.91,
+        86.45
+      ]
+    },
+    {
+      "ref": "D2",
+      "x": 4.1299999999999955,
+      "y": 1.1199999999999903,
+      "width": 2.5,
+      "height": 1.3000000000000114,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:LED_0603_1608Metric_G",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        124.13,
+        99.2
+      ],
+      "source_center": [
+        124.13,
+        99.2
+      ]
+    },
+    {
+      "ref": "R48",
+      "x": 30.680000000000007,
+      "y": 18.61999999999999,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        150.68,
+        81.7
+      ],
+      "source_center": [
+        150.68,
+        81.7
+      ]
+    },
+    {
+      "ref": "U8",
+      "x": 8.884999999999991,
+      "y": 14.744499999999988,
+      "width": 1.6000000000000227,
+      "height": 2.9989999999999952,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "core",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:USON-10_2.5x1mm_P0.5mm",
+      "pad_count": 10,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        128.885,
+        85.575
+      ],
+      "source_center": [
+        128.885,
+        85.5755
+      ]
+    },
+    {
+      "ref": "U4",
+      "x": 29.375,
+      "y": 10.514936999999989,
+      "width": 1.339999999999975,
+      "height": 1.6800000000000068,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:Bosch_WLCSP-6_0.84x1.18mm",
+      "pad_count": 6,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        149.375,
+        89.805063
+      ],
+      "source_center": [
+        149.375,
+        89.805063
+      ]
+    },
+    {
+      "ref": "C8",
+      "x": 9.72999999999999,
+      "y": 4.940670999999995,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:C_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": -90.0,
+      "source_anchor": [
+        129.73,
+        95.379329
+      ],
+      "source_center": [
+        129.73,
+        95.379329
+      ]
+    },
+    {
+      "ref": "R5",
+      "x": 16.80000000000001,
+      "y": 10.46499999999999,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": -90.0,
+      "source_anchor": [
+        136.8,
+        89.855
+      ],
+      "source_center": [
+        136.8,
+        89.855
+      ]
+    },
+    {
+      "ref": "R32",
+      "x": 29.345686,
+      "y": 12.31486199999999,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        149.345686,
+        88.005138
+      ],
+      "source_center": [
+        149.345686,
+        88.005138
+      ]
+    },
+    {
+      "ref": "R17",
+      "x": 26.00999999999999,
+      "y": 13.86,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        146.01,
+        86.46
+      ],
+      "source_center": [
+        146.01,
+        86.46
+      ]
+    },
+    {
+      "ref": "R28",
+      "x": 6.390000000000001,
+      "y": 1.1199999999999903,
+      "width": 1.8499999999999943,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        126.39,
+        99.2
+      ],
+      "source_center": [
+        126.39,
+        99.2
+      ]
+    },
+    {
+      "ref": "R25",
+      "x": 17.35499999999999,
+      "y": 17.87491999999999,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        137.355,
+        82.44508
+      ],
+      "source_center": [
+        137.355,
+        82.44508
+      ]
+    },
+    {
+      "ref": "TP2",
+      "x": 31.93817100000001,
+      "y": 10.517800999999992,
+      "width": 0.9499999999999886,
+      "height": 0.9499999999999886,
+      "rotation": 0,
+      "side": "front",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_0.75mm",
+      "pad_count": 1,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        151.938171,
+        89.802199
+      ],
+      "source_center": [
+        151.938171,
+        89.802199
+      ]
+    },
+    {
+      "ref": "Q3",
+      "x": 19.551999999999992,
+      "y": 17.72209799999999,
+      "width": 2.3899999999999864,
+      "height": 2.219999999999999,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:SOT-563",
+      "pad_count": 6,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        139.547,
+        82.587902
+      ],
+      "source_center": [
+        139.552,
+        82.597902
+      ]
+    },
+    {
+      "ref": "R23",
+      "x": 19.16936100000001,
+      "y": 16.032276999999993,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        139.169361,
+        84.287723
+      ],
+      "source_center": [
+        139.169361,
+        84.287723
+      ]
+    },
+    {
+      "ref": "R37",
+      "x": 25.409999999999997,
+      "y": 7.844999999999999,
+      "width": 2.5,
+      "height": 1.3000000000000114,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0603_1608Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        145.41,
+        92.475
+      ],
+      "source_center": [
+        145.41,
+        92.475
+      ]
+    },
+    {
+      "ref": "R38",
+      "x": 31.717014000000006,
+      "y": 12.274557999999999,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        151.717014,
+        88.045442
+      ],
+      "source_center": [
+        151.717014,
+        88.045442
+      ]
+    },
+    {
+      "ref": "U3",
+      "x": 11.800000000000011,
+      "y": 10.492198999999985,
+      "width": 2.5,
+      "height": 2.9099999999999966,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:SOT-353",
+      "pad_count": 5,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        131.8,
+        89.832801
+      ],
+      "source_center": [
+        131.8,
+        89.82780100000001
+      ]
+    },
+    {
+      "ref": "U1",
+      "x": 28.62945099999999,
+      "y": 16.227722,
+      "width": 6.300000000000011,
+      "height": 3.6000000000000085,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TSSOP-8_3x3mm_P0.65mm",
+      "pad_count": 8,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        148.629451,
+        84.081278
+      ],
+      "source_center": [
+        148.629451,
+        84.092278
+      ]
+    },
+    {
+      "ref": "R54",
+      "x": 15.480715000000004,
+      "y": 3.052892,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        135.480715,
+        97.267108
+      ],
+      "source_center": [
+        135.480715,
+        97.267108
+      ]
+    },
+    {
+      "ref": "C1",
+      "x": 32.31999999999999,
+      "y": 16.739999999999995,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:C_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        152.32,
+        83.58
+      ],
+      "source_center": [
+        152.32,
+        83.58
+      ]
+    },
+    {
+      "ref": "Q1",
+      "x": 14.474999999999994,
+      "y": 12.61999999999999,
+      "width": 1.5,
+      "height": 1.5,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:SOT-963",
+      "pad_count": 6,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        134.475,
+        87.7
+      ],
+      "source_center": [
+        134.475,
+        87.7
+      ]
+    },
+    {
+      "ref": "R4",
+      "x": 13.530000000000001,
+      "y": 18.75,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        133.53,
+        81.57
+      ],
+      "source_center": [
+        133.53,
+        81.57
+      ]
+    },
+    {
+      "ref": "R11",
+      "x": 19.294999999999987,
+      "y": 13.944999999999993,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        139.295,
+        86.375
+      ],
+      "source_center": [
+        139.295,
+        86.375
+      ]
+    },
+    {
+      "ref": "C3",
+      "x": 10.153577000000013,
+      "y": 17.257109,
+      "width": 1.8500000000000227,
+      "height": 0.9399999999999977,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:C_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 0.0,
+      "source_anchor": [
+        130.153577,
+        83.062891
+      ],
+      "source_center": [
+        130.153577,
+        83.062891
+      ]
+    },
+    {
+      "ref": "C7",
+      "x": 8.754329000000013,
+      "y": 2.789999999999992,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:C_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        128.754329,
+        97.53
+      ],
+      "source_center": [
+        128.754329,
+        97.53
+      ]
+    },
+    {
+      "ref": "R56",
+      "x": 11.843221999999997,
+      "y": 7.135042999999996,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        131.843222,
+        93.184957
+      ],
+      "source_center": [
+        131.843222,
+        93.184957
+      ]
+    },
+    {
+      "ref": "R35",
+      "x": 30.97,
+      "y": 7.209999999999994,
+      "width": 0.9399999999999977,
+      "height": 1.8499999999999943,
+      "rotation": 0,
+      "side": "front",
+      "fixed": false,
+      "kind": "passive",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:R_0402_1005Metric",
+      "pad_count": 2,
+      "source_angle_deg": -90.0,
+      "source_anchor": [
+        150.97,
+        93.11
+      ],
+      "source_center": [
+        150.97,
+        93.11
+      ]
+    },
+    {
+      "ref": "TP15",
+      "x": 11.06285600000001,
+      "y": 1.6620109999999926,
+      "width": 1.6999999999999886,
+      "height": 1.6999999999999886,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_1.5mm",
+      "pad_count": 1,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        131.062856,
+        98.657989
+      ],
+      "source_center": [
+        131.062856,
+        98.657989
+      ]
+    },
+    {
+      "ref": "TP12",
+      "x": 16.120518000000004,
+      "y": 1.6820479999999947,
+      "width": 1.6999999999999886,
+      "height": 1.6999999999999886,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_1.5mm",
+      "pad_count": 1,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        136.120518,
+        98.637952
+      ],
+      "source_center": [
+        136.120518,
+        98.637952
+      ]
+    },
+    {
+      "ref": "ANONYMOUS_PAD_1",
+      "x": 25.989621,
+      "y": 19.069431999999992,
+      "width": 0.75,
+      "height": 0.75,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "pad-bounds",
+      "footprint": "",
+      "pad_count": 1,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        145.989621,
+        81.250568
+      ],
+      "source_center": [
+        145.989621,
+        81.250568
+      ]
+    },
+    {
+      "ref": "TP11",
+      "x": 13.575022999999987,
+      "y": 1.6500079999999997,
+      "width": 1.6999999999999886,
+      "height": 1.6999999999999886,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_1.5mm",
+      "pad_count": 1,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        133.575023,
+        98.669992
+      ],
+      "source_center": [
+        133.575023,
+        98.669992
+      ]
+    },
+    {
+      "ref": "ANONYMOUS_PAD_2",
+      "x": 31.93817100000001,
+      "y": 10.517800999999992,
+      "width": 0.75,
+      "height": 0.75,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "pad-bounds",
+      "footprint": "",
+      "pad_count": 1,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        151.938171,
+        89.802199
+      ],
+      "source_center": [
+        151.938171,
+        89.802199
+      ]
+    },
+    {
+      "ref": "TP7",
+      "x": 21.212953999999996,
+      "y": 1.6760459999999995,
+      "width": 1.6999999999999886,
+      "height": 1.6999999999999886,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_1.5mm",
+      "pad_count": 1,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        141.212954,
+        98.643954
+      ],
+      "source_center": [
+        141.212954,
+        98.643954
+      ]
+    },
+    {
+      "ref": "ANONYMOUS_PAD_3",
+      "x": 22.580000000000013,
+      "y": 9.849999999999994,
+      "width": 0.75,
+      "height": 0.75,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "pad-bounds",
+      "footprint": "",
+      "pad_count": 1,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        142.58,
+        90.47
+      ],
+      "source_center": [
+        142.58,
+        90.47
+      ]
+    },
+    {
+      "ref": "TP13",
+      "x": 8.542581000000013,
+      "y": 1.7000079999999969,
+      "width": 1.6999999999999886,
+      "height": 1.6999999999999886,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_1.5mm",
+      "pad_count": 1,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        128.542581,
+        98.619992
+      ],
+      "source_center": [
+        128.542581,
+        98.619992
+      ]
+    },
+    {
+      "ref": "TP6",
+      "x": 31.408499000000006,
+      "y": 1.6320479999999975,
+      "width": 1.6999999999999886,
+      "height": 1.6999999999999886,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_1.5mm",
+      "pad_count": 1,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        151.408499,
+        98.687952
+      ],
+      "source_center": [
+        151.408499,
+        98.687952
+      ]
+    },
+    {
+      "ref": "TP14",
+      "x": 8.542581000000013,
+      "y": 6.3642699999999905,
+      "width": 1.6999999999999886,
+      "height": 1.6999999999999886,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_1.5mm",
+      "pad_count": 1,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        128.542581,
+        93.95573
+      ],
+      "source_center": [
+        128.542581,
+        93.95573
+      ]
+    },
+    {
+      "ref": "TP10",
+      "x": 23.769565,
+      "y": 1.6620109999999926,
+      "width": 1.6999999999999886,
+      "height": 1.6999999999999886,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_1.5mm",
+      "pad_count": 1,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        143.769565,
+        98.657989
+      ],
+      "source_center": [
+        143.769565,
+        98.657989
+      ]
+    },
+    {
+      "ref": "TP9",
+      "x": 18.73210900000001,
+      "y": 1.6320479999999975,
+      "width": 1.6999999999999886,
+      "height": 1.6999999999999886,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_1.5mm",
+      "pad_count": 1,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        138.732109,
+        98.687952
+      ],
+      "source_center": [
+        138.732109,
+        98.687952
+      ]
+    },
+    {
+      "ref": "ANONYMOUS_PAD_4",
+      "x": 20.75,
+      "y": 13.969999999999999,
+      "width": 0.75,
+      "height": 0.75,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "pad-bounds",
+      "footprint": "",
+      "pad_count": 1,
+      "source_angle_deg": 180.0,
+      "source_anchor": [
+        140.75,
+        86.35
+      ],
+      "source_center": [
+        140.75,
+        86.35
+      ]
+    },
+    {
+      "ref": "TP5",
+      "x": 28.831313999999992,
+      "y": 1.6840329999999994,
+      "width": 1.6999999999999886,
+      "height": 1.6999999999999886,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_1.5mm",
+      "pad_count": 1,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        148.831314,
+        98.635967
+      ],
+      "source_center": [
+        148.831314,
+        98.635967
+      ]
+    },
+    {
+      "ref": "TP8",
+      "x": 26.330414999999988,
+      "y": 1.6960369999999898,
+      "width": 1.6999999999999886,
+      "height": 1.6999999999999886,
+      "rotation": 0,
+      "side": "back",
+      "fixed": true,
+      "kind": "other",
+      "geometry_source": "courtyard",
+      "footprint": "antmicro-footprints:TP_SMD_1.5mm",
+      "pad_count": 1,
+      "source_angle_deg": 90.0,
+      "source_anchor": [
+        146.330415,
+        98.623963
+      ],
+      "source_center": [
+        146.330415,
+        98.623963
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "/LDO_OUTPUT",
+      "pins": [
+        [
+          8,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          27,
+          -0.945999999999998,
+          1.3499999999999943
+        ],
+        [
+          33,
+          0.6550000000000011,
+          -0.4899999999999949
+        ],
+        [
+          39,
+          0.0,
+          -0.480000000000004
+        ],
+        [
+          66,
+          0.0,
+          0.480000000000004
+        ],
+        [
+          77,
+          2.520274999999998,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/PMOD_3V3",
+      "pins": [
+        [
+          6,
+          0.0,
+          0.480000000000004
+        ],
+        [
+          11,
+          0.0,
+          -0.4380000000000024
+        ],
+        [
+          12,
+          2.5974999999999966,
+          -6.3500000000000085
+        ],
+        [
+          12,
+          0.05749999999999034,
+          -6.3500000000000085
+        ],
+        [
+          27,
+          -0.945999999999998,
+          -1.350999999999999
+        ],
+        [
+          37,
+          0.0,
+          0.480000000000004
+        ],
+        [
+          46,
+          0.0,
+          -0.480000000000004
+        ],
+        [
+          50,
+          0.480000000000004,
+          0.0
+        ],
+        [
+          59,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          65,
+          0.0,
+          0.480000000000004
+        ],
+        [
+          75,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SCL",
+      "pins": [
+        [
+          9,
+          -0.44999999999998863,
+          -0.3499999999999943
+        ],
+        [
+          9,
+          0.44999999999998863,
+          0.3499999999999943
+        ],
+        [
+          12,
+          2.5974999999999966,
+          6.349999999999994
+        ],
+        [
+          14,
+          -0.6999999999999886,
+          0.0
+        ],
+        [
+          25,
+          -0.6999999999999886,
+          0.0
+        ],
+        [
+          32,
+          0.742999999999995,
+          0.902000000000001
+        ],
+        [
+          44,
+          0.38700000000000045,
+          0.998500000000007
+        ],
+        [
+          44,
+          -0.3849999999999909,
+          0.998500000000007
+        ],
+        [
+          53,
+          0.7439999999999998,
+          0.507000000000005
+        ],
+        [
+          53,
+          -0.7520000000000095,
+          -0.4889999999999901
+        ],
+        [
+          55,
+          -0.6999999999999886,
+          0.0
+        ],
+        [
+          76,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SCL_DOWN",
+      "pins": [
+        [
+          26,
+          0.0,
+          0.0
+        ],
+        [
+          35,
+          0.0,
+          -0.480000000000004
+        ],
+        [
+          80,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SCL_EN{slash}PULL",
+      "pins": [
+        [
+          7,
+          0.38700000000000045,
+          0.998500000000007
+        ],
+        [
+          7,
+          -0.3849999999999909,
+          0.998500000000007
+        ],
+        [
+          12,
+          2.5974999999999966,
+          1.269999999999996
+        ],
+        [
+          32,
+          -0.7560000000000002,
+          -0.8979999999999961
+        ],
+        [
+          78,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SCL_IN{slash}PUSH",
+      "pins": [
+        [
+          12,
+          2.5974999999999966,
+          3.809999999999988
+        ],
+        [
+          32,
+          -0.006000000000000227,
+          -0.8979999999999961
+        ],
+        [
+          44,
+          0.38700000000000045,
+          -0.4994999999999976
+        ],
+        [
+          44,
+          -0.3849999999999909,
+          -0.4994999999999976
+        ],
+        [
+          82,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": true,
+      "weight": 3.0
+    },
+    {
+      "name": "/SCL_UP",
+      "pins": [
+        [
+          7,
+          0.38700000000000045,
+          -0.4994999999999976
+        ],
+        [
+          7,
+          -0.3849999999999909,
+          -0.4994999999999976
+        ],
+        [
+          12,
+          2.5974999999999966,
+          -1.2700000000000102
+        ],
+        [
+          51,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          69,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SDA",
+      "pins": [
+        [
+          2,
+          -0.6999999999999886,
+          0.0
+        ],
+        [
+          5,
+          -0.6999999999999886,
+          0.0
+        ],
+        [
+          7,
+          0.38700000000000045,
+          -0.9994999999999976
+        ],
+        [
+          7,
+          -0.3849999999999909,
+          -0.9994999999999976
+        ],
+        [
+          12,
+          0.05749999999999034,
+          -1.2700000000000102
+        ],
+        [
+          17,
+          -0.6999999999999886,
+          0.0
+        ],
+        [
+          22,
+          0.7439999999999998,
+          0.507000000000005
+        ],
+        [
+          22,
+          -0.7520000000000095,
+          -0.4889999999999901
+        ],
+        [
+          57,
+          0.742999999999995,
+          0.902000000000001
+        ],
+        [
+          61,
+          -0.44999999999998863,
+          -0.3499999999999943
+        ],
+        [
+          61,
+          0.44999999999998863,
+          0.3499999999999943
+        ],
+        [
+          81,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SDA_DOWN",
+      "pins": [
+        [
+          13,
+          0.0,
+          -0.480000000000004
+        ],
+        [
+          15,
+          0.0,
+          0.0
+        ],
+        [
+          74,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SDA_EN{slash}PULL",
+      "pins": [
+        [
+          12,
+          0.05749999999999034,
+          3.809999999999988
+        ],
+        [
+          44,
+          0.38700000000000045,
+          -0.9994999999999976
+        ],
+        [
+          44,
+          -0.3849999999999909,
+          -0.9994999999999976
+        ],
+        [
+          57,
+          -0.7560000000000002,
+          -0.8979999999999961
+        ],
+        [
+          79,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": true,
+      "weight": 3.0
+    },
+    {
+      "name": "/SDA_IN{slash}PUSH",
+      "pins": [
+        [
+          7,
+          0.38700000000000045,
+          0.49850000000000705
+        ],
+        [
+          7,
+          -0.3849999999999909,
+          0.49850000000000705
+        ],
+        [
+          12,
+          0.05749999999999034,
+          1.269999999999996
+        ],
+        [
+          57,
+          -0.006000000000000227,
+          -0.8979999999999961
+        ],
+        [
+          73,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SDA_UP",
+      "pins": [
+        [
+          3,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          12,
+          0.05749999999999034,
+          6.349999999999994
+        ],
+        [
+          44,
+          0.38700000000000045,
+          0.49850000000000705
+        ],
+        [
+          44,
+          -0.3849999999999909,
+          0.49850000000000705
+        ],
+        [
+          71,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": true,
+      "weight": 3.0
+    },
+    {
+      "name": "/SEN1_A0",
+      "pins": [
+        [
+          49,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          58,
+          2.1510000000000105,
+          0.32399999999999807
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SEN1_A1",
+      "pins": [
+        [
+          41,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          58,
+          2.1510000000000105,
+          -0.3269999999999982
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SEN1_A2",
+      "pins": [
+        [
+          10,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          58,
+          2.1510000000000105,
+          -0.9759999999999991
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SEN1_VCC",
+      "pins": [
+        [
+          38,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          43,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          58,
+          2.1510000000000105,
+          0.972999999999999
+        ],
+        [
+          60,
+          0.0,
+          0.480000000000004
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SEN1_~{ALERT}",
+      "pins": [
+        [
+          16,
+          0.0,
+          0.0
+        ],
+        [
+          38,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          58,
+          -2.147999999999996,
+          -0.3269999999999982
+        ],
+        [
+          70,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SEN2_INT1",
+      "pins": [
+        [
+          45,
+          0.19999999999998863,
+          0.0
+        ],
+        [
+          52,
+          0.0,
+          0.0
+        ],
+        [
+          72,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SEN2_INT2",
+      "pins": [
+        [
+          45,
+          0.19999999999998863,
+          0.4000000000000057
+        ],
+        [
+          56,
+          0.47999999999998977,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SEN2_VDD",
+      "pins": [
+        [
+          30,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          45,
+          -0.19999999999998863,
+          -0.4000000000000057
+        ],
+        [
+          48,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          56,
+          -0.47999999999998977,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "/SEN3_VDD",
+      "pins": [
+        [
+          0,
+          -0.19999999999998863,
+          -0.20000000000000284
+        ],
+        [
+          23,
+          0.0,
+          -0.480000000000004
+        ],
+        [
+          67,
+          0.0,
+          -0.480000000000004
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "GND",
+      "pins": [
+        [
+          0,
+          -0.19999999999998863,
+          0.20000000000000284
+        ],
+        [
+          4,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          7,
+          0.38700000000000045,
+          0.0005000000000023874
+        ],
+        [
+          7,
+          -0.3849999999999909,
+          0.0005000000000023874
+        ],
+        [
+          8,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          9,
+          -0.44999999999998863,
+          0.3499999999999943
+        ],
+        [
+          10,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          11,
+          0.0,
+          0.43600000000000705
+        ],
+        [
+          12,
+          2.5974999999999966,
+          -3.8100000000000023
+        ],
+        [
+          12,
+          0.05749999999999034,
+          -3.8100000000000023
+        ],
+        [
+          20,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          21,
+          -0.6999999999999886,
+          0.0
+        ],
+        [
+          23,
+          0.0,
+          0.480000000000004
+        ],
+        [
+          24,
+          0.0,
+          -0.480000000000004
+        ],
+        [
+          27,
+          0.0049999999999954525,
+          -1.350999999999999
+        ],
+        [
+          29,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          30,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          32,
+          0.742999999999995,
+          -0.8979999999999961
+        ],
+        [
+          33,
+          0.6550000000000011,
+          0.5080000000000098
+        ],
+        [
+          34,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          39,
+          0.0,
+          0.480000000000004
+        ],
+        [
+          40,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          41,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          44,
+          0.38700000000000045,
+          0.0005000000000023874
+        ],
+        [
+          44,
+          -0.3849999999999909,
+          0.0005000000000023874
+        ],
+        [
+          45,
+          0.19999999999998863,
+          -0.4000000000000057
+        ],
+        [
+          46,
+          0.0,
+          0.480000000000004
+        ],
+        [
+          49,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          54,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          57,
+          0.742999999999995,
+          -0.8979999999999961
+        ],
+        [
+          58,
+          -2.147999999999996,
+          -0.9759999999999991
+        ],
+        [
+          60,
+          0.0,
+          -0.480000000000004
+        ],
+        [
+          61,
+          -0.44999999999998863,
+          0.3499999999999943
+        ],
+        [
+          62,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          64,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          65,
+          0.0,
+          -0.480000000000004
+        ],
+        [
+          68,
+          0.0,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(D2-A)",
+      "pins": [
+        [
+          42,
+          0.7000000000000028,
+          0.0
+        ],
+        [
+          50,
+          -0.480000000000004,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(D2-C)",
+      "pins": [
+        [
+          33,
+          -0.6469999999999914,
+          0.010000000000005116
+        ],
+        [
+          42,
+          -0.7000000000000028,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(D3-A)",
+      "pins": [
+        [
+          6,
+          0.0,
+          -0.480000000000004
+        ],
+        [
+          21,
+          0.6999999999999886,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q1-G1)",
+      "pins": [
+        [
+          20,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          61,
+          -0.44999999999998863,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q1-G2)",
+      "pins": [
+        [
+          47,
+          0.0,
+          0.480000000000004
+        ],
+        [
+          61,
+          0.44999999999998863,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q1-S2)",
+      "pins": [
+        [
+          1,
+          0.0,
+          0.7000000000000028
+        ],
+        [
+          61,
+          0.44999999999998863,
+          -0.3499999999999943
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q2-G1)",
+      "pins": [
+        [
+          9,
+          -0.44999999999998863,
+          0.0
+        ],
+        [
+          62,
+          -0.47999999999998977,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q2-G2)",
+      "pins": [
+        [
+          9,
+          0.44999999999998863,
+          0.0
+        ],
+        [
+          18,
+          0.0,
+          0.480000000000004
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q2-S2)",
+      "pins": [
+        [
+          9,
+          0.44999999999998863,
+          -0.3499999999999943
+        ],
+        [
+          19,
+          0.6999999999999886,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q3-G1)",
+      "pins": [
+        [
+          35,
+          0.0,
+          0.480000000000004
+        ],
+        [
+          40,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          53,
+          0.7439999999999998,
+          0.01100000000000989
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q3-G2)",
+      "pins": [
+        [
+          31,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          51,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          53,
+          -0.7520000000000095,
+          0.01100000000000989
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q3-S1)",
+      "pins": [
+        [
+          53,
+          0.7439999999999998,
+          -0.4889999999999901
+        ],
+        [
+          54,
+          0.47999999999998977,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q3-S2)",
+      "pins": [
+        [
+          36,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          53,
+          -0.7520000000000095,
+          0.507000000000005
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q4-G1)",
+      "pins": [
+        [
+          13,
+          0.0,
+          0.480000000000004
+        ],
+        [
+          22,
+          0.7439999999999998,
+          0.01100000000000989
+        ],
+        [
+          24,
+          0.0,
+          0.480000000000004
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q4-G2)",
+      "pins": [
+        [
+          3,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          22,
+          -0.7520000000000095,
+          0.01100000000000989
+        ],
+        [
+          28,
+          0.47999999999998977,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q4-S1)",
+      "pins": [
+        [
+          4,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          22,
+          0.7439999999999998,
+          -0.4889999999999901
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(Q4-S2)",
+      "pins": [
+        [
+          22,
+          -0.7520000000000095,
+          0.507000000000005
+        ],
+        [
+          63,
+          0.47999999999998977,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(U1-SCL)",
+      "pins": [
+        [
+          14,
+          0.6999999999999886,
+          0.0
+        ],
+        [
+          58,
+          -2.147999999999996,
+          0.32399999999999807
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(U1-SDA)",
+      "pins": [
+        [
+          2,
+          0.6999999999999886,
+          0.0
+        ],
+        [
+          58,
+          -2.147999999999996,
+          0.972999999999999
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(U4-SCL)",
+      "pins": [
+        [
+          25,
+          0.6999999999999886,
+          0.0
+        ],
+        [
+          45,
+          -0.19999999999998863,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(U4-SDA)",
+      "pins": [
+        [
+          5,
+          0.6999999999999886,
+          0.0
+        ],
+        [
+          45,
+          -0.19999999999998863,
+          0.4000000000000057
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(U5-SCL)",
+      "pins": [
+        [
+          0,
+          0.19999999999998863,
+          0.20000000000000284
+        ],
+        [
+          55,
+          0.6999999999999886,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(U5-SDA)",
+      "pins": [
+        [
+          0,
+          0.19999999999998863,
+          -0.20000000000000284
+        ],
+        [
+          17,
+          0.6999999999999886,
+          0.0
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(U6-ADJ)",
+      "pins": [
+        [
+          27,
+          0.9540000000000077,
+          1.3499999999999943
+        ],
+        [
+          29,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          66,
+          0.0,
+          -0.480000000000004
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "Net-(U6-EN)",
+      "pins": [
+        [
+          27,
+          0.9540000000000077,
+          -1.350999999999999
+        ],
+        [
+          37,
+          0.0,
+          -0.480000000000004
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    },
+    {
+      "name": "VCC",
+      "pins": [
+        [
+          1,
+          0.0,
+          -0.7000000000000028
+        ],
+        [
+          18,
+          0.0,
+          -0.480000000000004
+        ],
+        [
+          19,
+          -0.6999999999999886,
+          0.0
+        ],
+        [
+          28,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          31,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          32,
+          -0.7560000000000002,
+          0.902000000000001
+        ],
+        [
+          34,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          36,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          43,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          47,
+          0.0,
+          -0.480000000000004
+        ],
+        [
+          48,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          57,
+          -0.7560000000000002,
+          0.902000000000001
+        ],
+        [
+          59,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          63,
+          -0.47999999999998977,
+          0.0
+        ],
+        [
+          64,
+          0.47999999999998977,
+          0.0
+        ],
+        [
+          67,
+          0.0,
+          0.480000000000004
+        ]
+      ],
+      "priority": false,
+      "weight": 1.0
+    }
+  ],
+  "obstacles": [],
+  "outline": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      33.02000000000001,
+      0.0
+    ],
+    [
+      33.02000000000001,
+      20.319999999999993
+    ],
+    [
+      0.0,
+      20.319999999999993
+    ]
+  ],
+  "source": {
+    "file": "pmod-i3c-sensor-board.kicad_pcb",
+    "sha256": "46b3d94b4574a698f273c4324e7b5a5bcb1779663b037b6bdecfe43bc2017b74",
+    "format": "KiCad",
+    "coordinate_origin_raw": [
+      120.0,
+      100.32
+    ],
+    "outline_model": "exact-rectangle",
+    "edge_graphics": 1,
+    "excluded_footprints": [
+      "REF**",
+      "REF**"
+    ],
+    "excluded_dnp": [
+      "R1",
+      "R8",
+      "R2",
+      "R7",
+      "R27",
+      "R13",
+      "R55",
+      "R16",
+      "R14",
+      "C10",
+      "R18"
+    ],
+    "clipped_fixed_occupancy": [
+      {
+        "ref": "J3",
+        "original_rect": [
+          0.45000000000000284,
+          10.159999999999997,
+          14.530000000000001,
+          16.239999999999995
+        ],
+        "clipped_rect": [
+          3.8575000000000017,
+          10.159999999999997,
+          7.715000000000003,
+          16.239999999999995
+        ],
+        "reason": "Fixed connector occupancy intersected with board rectangle; physical geometry unchanged"
+      }
+    ],
+    "net_membership_changes": {
+      "/LDO_OUTPUT": {
+        "before_pins": 7,
+        "after_pins": 6
+      },
+      "/SCL": {
+        "before_pins": 13,
+        "after_pins": 12
+      },
+      "/SCL_EN{slash}PULL": {
+        "before_pins": 6,
+        "after_pins": 5
+      },
+      "/SCL_IN{slash}PUSH": {
+        "before_pins": 6,
+        "after_pins": 5
+      },
+      "/SDA": {
+        "before_pins": 13,
+        "after_pins": 12
+      },
+      "/SDA_EN{slash}PULL": {
+        "before_pins": 6,
+        "after_pins": 5
+      },
+      "/SDA_IN{slash}PUSH": {
+        "before_pins": 6,
+        "after_pins": 5
+      },
+      "/SEN1_A0": {
+        "before_pins": 3,
+        "after_pins": 2
+      },
+      "/SEN1_A1": {
+        "before_pins": 3,
+        "after_pins": 2
+      },
+      "/SEN1_A2": {
+        "before_pins": 3,
+        "after_pins": 2
+      },
+      "/SEN1_VCC": {
+        "before_pins": 7,
+        "after_pins": 4
+      },
+      "GND": {
+        "before_pins": 38,
+        "after_pins": 37
+      },
+      "Net-(Q1-G1)": {
+        "before_pins": 3,
+        "after_pins": 2
+      },
+      "Net-(Q1-G2)": {
+        "before_pins": 3,
+        "after_pins": 2
+      },
+      "Net-(Q2-G1)": {
+        "before_pins": 3,
+        "after_pins": 2
+      },
+      "Net-(Q2-G2)": {
+        "before_pins": 3,
+        "after_pins": 2
+      },
+      "Net-(U6-EN)": {
+        "before_pins": 3,
+        "after_pins": 2
+      },
+      "VCC": {
+        "before_pins": 19,
+        "after_pins": 16
+      }
+    },
+    "priority_rule": "Largest U by pad count; non-power nets with 2..8 component members; weight 3, others 1",
+    "fixed_rule": "J/P/CN connectors, H/MH holes, TP testpoints, FID fiducials, anonymous pad footprints, locked footprints",
+    "pad_positions": [
+      {
+        "ref": "U5",
+        "number": "A1",
+        "net": "GND",
+        "x": 29.130000000000024,
+        "y": 7.349999999999994
+      },
+      {
+        "ref": "U5",
+        "number": "A2",
+        "net": "Net-(U5-SCL)",
+        "x": 29.53,
+        "y": 7.349999999999994
+      },
+      {
+        "ref": "U5",
+        "number": "B1",
+        "net": "/SEN3_VDD",
+        "x": 29.130000000000024,
+        "y": 6.949999999999989
+      },
+      {
+        "ref": "U5",
+        "number": "B2",
+        "net": "Net-(U5-SDA)",
+        "x": 29.53,
+        "y": 6.949999999999989
+      },
+      {
+        "ref": "F1",
+        "number": "1",
+        "net": "Net-(Q1-S2)",
+        "x": 14.599999999999994,
+        "y": 11.194999999999993
+      },
+      {
+        "ref": "F1",
+        "number": "2",
+        "net": "VCC",
+        "x": 14.599999999999994,
+        "y": 9.794999999999987
+      },
+      {
+        "ref": "R30",
+        "number": "1",
+        "net": "/SDA",
+        "x": 23.42500000000001,
+        "y": 17.519999999999996
+      },
+      {
+        "ref": "R30",
+        "number": "2",
+        "net": "Net-(U1-SDA)",
+        "x": 24.82499999999999,
+        "y": 17.519999999999996
+      },
+      {
+        "ref": "R21",
+        "number": "1",
+        "net": "Net-(Q4-G2)",
+        "x": 17.810000000000002,
+        "y": 13.11999999999999
+      },
+      {
+        "ref": "R21",
+        "number": "2",
+        "net": "/SDA_UP",
+        "x": 16.850000000000023,
+        "y": 13.11999999999999
+      },
+      {
+        "ref": "R12",
+        "number": "1",
+        "net": "GND",
+        "x": 18.715000000000003,
+        "y": 10.394999999999996
+      },
+      {
+        "ref": "R12",
+        "number": "2",
+        "net": "Net-(Q4-S1)",
+        "x": 19.674999999999983,
+        "y": 10.394999999999996
+      },
+      {
+        "ref": "R33",
+        "number": "1",
+        "net": "/SDA",
+        "x": 24.689999999999998,
+        "y": 11.35499999999999
+      },
+      {
+        "ref": "R33",
+        "number": "2",
+        "net": "Net-(U4-SDA)",
+        "x": 26.089999999999975,
+        "y": 11.35499999999999
+      },
+      {
+        "ref": "R60",
+        "number": "1",
+        "net": "Net-(D3-A)",
+        "x": 9.77932899999999,
+        "y": 2.319999999999993
+      },
+      {
+        "ref": "R60",
+        "number": "2",
+        "net": "/PMOD_3V3",
+        "x": 9.77932899999999,
+        "y": 3.280000000000001
+      },
+      {
+        "ref": "U7",
+        "number": "1",
+        "net": "/SDA",
+        "x": 9.271999999999991,
+        "y": 9.094999999999999
+      },
+      {
+        "ref": "U7",
+        "number": "2",
+        "net": "/SCL_UP",
+        "x": 9.271999999999991,
+        "y": 9.594999999999999
+      },
+      {
+        "ref": "U7",
+        "number": "3",
+        "net": "GND",
+        "x": 9.271999999999991,
+        "y": 10.094999999999999
+      },
+      {
+        "ref": "U7",
+        "number": "4",
+        "net": "/SDA_IN{slash}PUSH",
+        "x": 9.271999999999991,
+        "y": 10.593000000000004
+      },
+      {
+        "ref": "U7",
+        "number": "5",
+        "net": "/SCL_EN{slash}PULL",
+        "x": 9.271999999999991,
+        "y": 11.093000000000004
+      },
+      {
+        "ref": "U7",
+        "number": "6",
+        "net": "/SCL_EN{slash}PULL",
+        "x": 8.5,
+        "y": 11.093000000000004
+      },
+      {
+        "ref": "U7",
+        "number": "7",
+        "net": "/SDA_IN{slash}PUSH",
+        "x": 8.5,
+        "y": 10.593000000000004
+      },
+      {
+        "ref": "U7",
+        "number": "8",
+        "net": "GND",
+        "x": 8.5,
+        "y": 10.094999999999999
+      },
+      {
+        "ref": "U7",
+        "number": "9",
+        "net": "/SCL_UP",
+        "x": 8.5,
+        "y": 9.594999999999999
+      },
+      {
+        "ref": "U7",
+        "number": "10",
+        "net": "/SDA",
+        "x": 8.5,
+        "y": 9.094999999999999
+      },
+      {
+        "ref": "R59",
+        "number": "1",
+        "net": "GND",
+        "x": 13.875371999999999,
+        "y": 7.614929999999987
+      },
+      {
+        "ref": "R59",
+        "number": "2",
+        "net": "/LDO_OUTPUT",
+        "x": 12.91537200000002,
+        "y": 7.614929999999987
+      },
+      {
+        "ref": "Q2",
+        "number": "1",
+        "net": "GND",
+        "x": 14.015001000000012,
+        "y": 17.673585999999986
+      },
+      {
+        "ref": "Q2",
+        "number": "2",
+        "net": "Net-(Q2-G1)",
+        "x": 14.015001000000012,
+        "y": 17.32358599999999
+      },
+      {
+        "ref": "Q2",
+        "number": "3",
+        "net": "/SCL",
+        "x": 14.015001000000012,
+        "y": 16.973585999999997
+      },
+      {
+        "ref": "Q2",
+        "number": "4",
+        "net": "Net-(Q2-S2)",
+        "x": 14.91500099999999,
+        "y": 16.973585999999997
+      },
+      {
+        "ref": "Q2",
+        "number": "5",
+        "net": "Net-(Q2-G2)",
+        "x": 14.91500099999999,
+        "y": 17.32358599999999
+      },
+      {
+        "ref": "Q2",
+        "number": "6",
+        "net": "/SCL",
+        "x": 14.91500099999999,
+        "y": 17.673585999999986
+      },
+      {
+        "ref": "R29",
+        "number": "1",
+        "net": "GND",
+        "x": 32.29999999999998,
+        "y": 13.879999999999995
+      },
+      {
+        "ref": "R29",
+        "number": "2",
+        "net": "/SEN1_A2",
+        "x": 31.340000000000003,
+        "y": 13.879999999999995
+      },
+      {
+        "ref": "D1",
+        "number": "1",
+        "net": "/PMOD_3V3",
+        "x": 8.679328999999996,
+        "y": 4.469999999999985
+      },
+      {
+        "ref": "D1",
+        "number": "2",
+        "net": "GND",
+        "x": 8.679328999999996,
+        "y": 5.343999999999994
+      },
+      {
+        "ref": "J3",
+        "number": "1",
+        "net": "/SCL",
+        "x": 6.454999999999998,
+        "y": 16.50999999999999
+      },
+      {
+        "ref": "J3",
+        "number": "2",
+        "net": "/SDA_UP",
+        "x": 3.914999999999992,
+        "y": 16.50999999999999
+      },
+      {
+        "ref": "J3",
+        "number": "3",
+        "net": "/SCL_IN{slash}PUSH",
+        "x": 6.454999999999998,
+        "y": 13.969999999999985
+      },
+      {
+        "ref": "J3",
+        "number": "4",
+        "net": "/SDA_EN{slash}PULL",
+        "x": 3.914999999999992,
+        "y": 13.969999999999985
+      },
+      {
+        "ref": "J3",
+        "number": "5",
+        "net": "/SCL_EN{slash}PULL",
+        "x": 6.454999999999998,
+        "y": 11.429999999999993
+      },
+      {
+        "ref": "J3",
+        "number": "6",
+        "net": "/SDA_IN{slash}PUSH",
+        "x": 3.914999999999992,
+        "y": 11.429999999999993
+      },
+      {
+        "ref": "J3",
+        "number": "7",
+        "net": "/SCL_UP",
+        "x": 6.454999999999998,
+        "y": 8.889999999999986
+      },
+      {
+        "ref": "J3",
+        "number": "8",
+        "net": "/SDA",
+        "x": 3.914999999999992,
+        "y": 8.889999999999986
+      },
+      {
+        "ref": "J3",
+        "number": "9",
+        "net": "GND",
+        "x": 6.454999999999998,
+        "y": 6.349999999999994
+      },
+      {
+        "ref": "J3",
+        "number": "10",
+        "net": "GND",
+        "x": 3.914999999999992,
+        "y": 6.349999999999994
+      },
+      {
+        "ref": "J3",
+        "number": "11",
+        "net": "/PMOD_3V3",
+        "x": 6.454999999999998,
+        "y": 3.809999999999988
+      },
+      {
+        "ref": "J3",
+        "number": "12",
+        "net": "/PMOD_3V3",
+        "x": 3.914999999999992,
+        "y": 3.809999999999988
+      },
+      {
+        "ref": "R15",
+        "number": "1",
+        "net": "/SDA_DOWN",
+        "x": 22.294639999999987,
+        "y": 10.948835999999986
+      },
+      {
+        "ref": "R15",
+        "number": "2",
+        "net": "Net-(Q4-G1)",
+        "x": 22.294639999999987,
+        "y": 11.908835999999994
+      },
+      {
+        "ref": "R31",
+        "number": "1",
+        "net": "/SCL",
+        "x": 23.42500000000001,
+        "y": 16.194999999999993
+      },
+      {
+        "ref": "R31",
+        "number": "2",
+        "net": "Net-(U1-SCL)",
+        "x": 24.82499999999999,
+        "y": 16.194999999999993
+      },
+      {
+        "ref": "TP4",
+        "number": "1",
+        "net": "/SDA_DOWN",
+        "x": 22.580000000000013,
+        "y": 9.849999999999994
+      },
+      {
+        "ref": "TP1",
+        "number": "1",
+        "net": "/SEN1_~{ALERT}",
+        "x": 25.989621,
+        "y": 19.069431999999992
+      },
+      {
+        "ref": "R36",
+        "number": "1",
+        "net": "/SDA",
+        "x": 24.710000000000008,
+        "y": 6.5249999999999915
+      },
+      {
+        "ref": "R36",
+        "number": "2",
+        "net": "Net-(U5-SDA)",
+        "x": 26.109999999999985,
+        "y": 6.5249999999999915
+      },
+      {
+        "ref": "R6",
+        "number": "1",
+        "net": "Net-(Q2-G2)",
+        "x": 16.254075,
+        "y": 16.504999999999995
+      },
+      {
+        "ref": "R6",
+        "number": "2",
+        "net": "VCC",
+        "x": 16.254075,
+        "y": 15.544999999999987
+      },
+      {
+        "ref": "F2",
+        "number": "1",
+        "net": "Net-(Q2-S2)",
+        "x": 15.149999999999977,
+        "y": 15.769999999999996
+      },
+      {
+        "ref": "F2",
+        "number": "2",
+        "net": "VCC",
+        "x": 13.75,
+        "y": 15.769999999999996
+      },
+      {
+        "ref": "R3",
+        "number": "1",
+        "net": "GND",
+        "x": 14.534999999999997,
+        "y": 13.944999999999993
+      },
+      {
+        "ref": "R3",
+        "number": "2",
+        "net": "Net-(Q1-G1)",
+        "x": 13.575000000000017,
+        "y": 13.944999999999993
+      },
+      {
+        "ref": "D3",
+        "number": "1",
+        "net": "GND",
+        "x": 8.829329000000001,
+        "y": 1.126493999999994
+      },
+      {
+        "ref": "D3",
+        "number": "2",
+        "net": "Net-(D3-A)",
+        "x": 10.229328999999979,
+        "y": 1.126493999999994
+      },
+      {
+        "ref": "Q4",
+        "number": "1",
+        "net": "Net-(Q4-S1)",
+        "x": 20.268301000000008,
+        "y": 11.648836000000003
+      },
+      {
+        "ref": "Q4",
+        "number": "2",
+        "net": "Net-(Q4-G1)",
+        "x": 20.268301000000008,
+        "y": 12.148836000000003
+      },
+      {
+        "ref": "Q4",
+        "number": "3",
+        "net": "/SDA",
+        "x": 20.268301000000008,
+        "y": 12.644835999999998
+      },
+      {
+        "ref": "Q4",
+        "number": "4",
+        "net": "Net-(Q4-S2)",
+        "x": 18.772301,
+        "y": 12.644835999999998
+      },
+      {
+        "ref": "Q4",
+        "number": "5",
+        "net": "Net-(Q4-G2)",
+        "x": 18.772301,
+        "y": 12.148836000000003
+      },
+      {
+        "ref": "Q4",
+        "number": "6",
+        "net": "/SDA",
+        "x": 18.772301,
+        "y": 11.648836000000003
+      },
+      {
+        "ref": "C5",
+        "number": "1",
+        "net": "GND",
+        "x": 27.710000000000008,
+        "y": 7.659999999999997
+      },
+      {
+        "ref": "C5",
+        "number": "2",
+        "net": "/SEN3_VDD",
+        "x": 27.710000000000008,
+        "y": 6.699999999999989
+      },
+      {
+        "ref": "R19",
+        "number": "1",
+        "net": "GND",
+        "x": 21.244640000000004,
+        "y": 10.948835999999986
+      },
+      {
+        "ref": "R19",
+        "number": "2",
+        "net": "Net-(Q4-G1)",
+        "x": 21.244640000000004,
+        "y": 11.908835999999994
+      },
+      {
+        "ref": "R34",
+        "number": "1",
+        "net": "/SCL",
+        "x": 24.689999999999998,
+        "y": 10.029999999999987
+      },
+      {
+        "ref": "R34",
+        "number": "2",
+        "net": "Net-(U4-SCL)",
+        "x": 26.089999999999975,
+        "y": 10.029999999999987
+      },
+      {
+        "ref": "TP3",
+        "number": "1",
+        "net": "/SCL_DOWN",
+        "x": 20.75,
+        "y": 13.969999999999999
+      },
+      {
+        "ref": "U6",
+        "number": "1",
+        "net": "/PMOD_3V3",
+        "x": 11.129329000000013,
+        "y": 2.6016599999999954
+      },
+      {
+        "ref": "U6",
+        "number": "2",
+        "net": "GND",
+        "x": 12.080329000000006,
+        "y": 2.6016599999999954
+      },
+      {
+        "ref": "U6",
+        "number": "3",
+        "net": "Net-(U6-EN)",
+        "x": 13.029329000000018,
+        "y": 2.6016599999999954
+      },
+      {
+        "ref": "U6",
+        "number": "4",
+        "net": "Net-(U6-ADJ)",
+        "x": 13.029329000000018,
+        "y": 5.302659999999989
+      },
+      {
+        "ref": "U6",
+        "number": "5",
+        "net": "/LDO_OUTPUT",
+        "x": 11.129329000000013,
+        "y": 5.302659999999989
+      },
+      {
+        "ref": "R20",
+        "number": "1",
+        "net": "Net-(Q4-G2)",
+        "x": 17.756245999999976,
+        "y": 14.144999999999996
+      },
+      {
+        "ref": "R20",
+        "number": "2",
+        "net": "VCC",
+        "x": 16.796245999999996,
+        "y": 14.144999999999996
+      },
+      {
+        "ref": "R57",
+        "number": "1",
+        "net": "GND",
+        "x": 13.881433999999985,
+        "y": 6.469999999999999
+      },
+      {
+        "ref": "R57",
+        "number": "2",
+        "net": "Net-(U6-ADJ)",
+        "x": 12.921434000000005,
+        "y": 6.469999999999999
+      },
+      {
+        "ref": "C2",
+        "number": "1",
+        "net": "GND",
+        "x": 29.835039999999992,
+        "y": 8.90523499999999
+      },
+      {
+        "ref": "C2",
+        "number": "2",
+        "net": "/SEN2_VDD",
+        "x": 28.875040000000013,
+        "y": 8.90523499999999
+      },
+      {
+        "ref": "R24",
+        "number": "1",
+        "net": "Net-(Q3-G2)",
+        "x": 16.86500000000001,
+        "y": 18.909734999999998
+      },
+      {
+        "ref": "R24",
+        "number": "2",
+        "net": "VCC",
+        "x": 17.82499999999999,
+        "y": 18.909734999999998
+      },
+      {
+        "ref": "U2",
+        "number": "1",
+        "net": "/SCL_EN{slash}PULL",
+        "x": 11.044000000000011,
+        "y": 14.259799999999998
+      },
+      {
+        "ref": "U2",
+        "number": "2",
+        "net": "/SCL_IN{slash}PUSH",
+        "x": 11.794000000000011,
+        "y": 14.259799999999998
+      },
+      {
+        "ref": "U2",
+        "number": "3",
+        "net": "GND",
+        "x": 12.543000000000006,
+        "y": 14.259799999999998
+      },
+      {
+        "ref": "U2",
+        "number": "4",
+        "net": "/SCL",
+        "x": 12.543000000000006,
+        "y": 16.059799999999996
+      },
+      {
+        "ref": "U2",
+        "number": "5",
+        "net": "VCC",
+        "x": 11.044000000000011,
+        "y": 16.059799999999996
+      },
+      {
+        "ref": "Q5",
+        "number": "1",
+        "net": "/LDO_OUTPUT",
+        "x": 9.668598000000003,
+        "y": 6.61999999999999
+      },
+      {
+        "ref": "Q5",
+        "number": "2",
+        "net": "GND",
+        "x": 9.668598000000003,
+        "y": 7.617999999999995
+      },
+      {
+        "ref": "Q5",
+        "number": "3",
+        "net": "Net-(D2-C)",
+        "x": 8.36659800000001,
+        "y": 7.11999999999999
+      },
+      {
+        "ref": "C4",
+        "number": "1",
+        "net": "GND",
+        "x": 10.050000000000011,
+        "y": 12.49499999999999
+      },
+      {
+        "ref": "C4",
+        "number": "2",
+        "net": "VCC",
+        "x": 11.009999999999991,
+        "y": 12.49499999999999
+      },
+      {
+        "ref": "R9",
+        "number": "1",
+        "net": "/SCL_DOWN",
+        "x": 20.64255,
+        "y": 15.097577999999984
+      },
+      {
+        "ref": "R9",
+        "number": "2",
+        "net": "Net-(Q3-G1)",
+        "x": 20.64255,
+        "y": 16.057577999999992
+      },
+      {
+        "ref": "R22",
+        "number": "1",
+        "net": "Net-(Q3-S2)",
+        "x": 19.75999999999999,
+        "y": 19.36999999999999
+      },
+      {
+        "ref": "R22",
+        "number": "2",
+        "net": "VCC",
+        "x": 18.80000000000001,
+        "y": 19.36999999999999
+      },
+      {
+        "ref": "R58",
+        "number": "1",
+        "net": "Net-(U6-EN)",
+        "x": 15.930000000000007,
+        "y": 0.9616669999999914
+      },
+      {
+        "ref": "R58",
+        "number": "2",
+        "net": "/PMOD_3V3",
+        "x": 15.930000000000007,
+        "y": 1.9216669999999993
+      },
+      {
+        "ref": "R51",
+        "number": "1",
+        "net": "/SEN1_~{ALERT}",
+        "x": 27.610000000000014,
+        "y": 18.61
+      },
+      {
+        "ref": "R51",
+        "number": "2",
+        "net": "/SEN1_VCC",
+        "x": 28.569999999999993,
+        "y": 18.61
+      },
+      {
+        "ref": "C9",
+        "number": "1",
+        "net": "GND",
+        "x": 10.735975999999994,
+        "y": 7.619989000000004
+      },
+      {
+        "ref": "C9",
+        "number": "2",
+        "net": "/LDO_OUTPUT",
+        "x": 10.735975999999994,
+        "y": 6.659988999999996
+      },
+      {
+        "ref": "R10",
+        "number": "1",
+        "net": "GND",
+        "x": 18.690384000000023,
+        "y": 15.012753999999987
+      },
+      {
+        "ref": "R10",
+        "number": "2",
+        "net": "Net-(Q3-G1)",
+        "x": 19.650384000000003,
+        "y": 15.012753999999987
+      },
+      {
+        "ref": "R26",
+        "number": "1",
+        "net": "GND",
+        "x": 29.389999999999986,
+        "y": 13.86999999999999
+      },
+      {
+        "ref": "R26",
+        "number": "2",
+        "net": "/SEN1_A1",
+        "x": 28.430000000000007,
+        "y": 13.86999999999999
+      },
+      {
+        "ref": "D2",
+        "number": "1",
+        "net": "Net-(D2-C)",
+        "x": 3.4299999999999926,
+        "y": 1.1199999999999903
+      },
+      {
+        "ref": "D2",
+        "number": "2",
+        "net": "Net-(D2-A)",
+        "x": 4.829999999999998,
+        "y": 1.1199999999999903
+      },
+      {
+        "ref": "R48",
+        "number": "1",
+        "net": "VCC",
+        "x": 30.200000000000017,
+        "y": 18.61999999999999
+      },
+      {
+        "ref": "R48",
+        "number": "2",
+        "net": "/SEN1_VCC",
+        "x": 31.159999999999997,
+        "y": 18.61999999999999
+      },
+      {
+        "ref": "U8",
+        "number": "1",
+        "net": "/SDA_EN{slash}PULL",
+        "x": 9.271999999999991,
+        "y": 13.74499999999999
+      },
+      {
+        "ref": "U8",
+        "number": "2",
+        "net": "/SCL_IN{slash}PUSH",
+        "x": 9.271999999999991,
+        "y": 14.24499999999999
+      },
+      {
+        "ref": "U8",
+        "number": "3",
+        "net": "GND",
+        "x": 9.271999999999991,
+        "y": 14.74499999999999
+      },
+      {
+        "ref": "U8",
+        "number": "4",
+        "net": "/SDA_UP",
+        "x": 9.271999999999991,
+        "y": 15.242999999999995
+      },
+      {
+        "ref": "U8",
+        "number": "5",
+        "net": "/SCL",
+        "x": 9.271999999999991,
+        "y": 15.742999999999995
+      },
+      {
+        "ref": "U8",
+        "number": "6",
+        "net": "/SCL",
+        "x": 8.5,
+        "y": 15.742999999999995
+      },
+      {
+        "ref": "U8",
+        "number": "7",
+        "net": "/SDA_UP",
+        "x": 8.5,
+        "y": 15.242999999999995
+      },
+      {
+        "ref": "U8",
+        "number": "8",
+        "net": "GND",
+        "x": 8.5,
+        "y": 14.74499999999999
+      },
+      {
+        "ref": "U8",
+        "number": "9",
+        "net": "/SCL_IN{slash}PUSH",
+        "x": 8.5,
+        "y": 14.24499999999999
+      },
+      {
+        "ref": "U8",
+        "number": "10",
+        "net": "/SDA_EN{slash}PULL",
+        "x": 8.5,
+        "y": 13.74499999999999
+      },
+      {
+        "ref": "U4",
+        "number": "1",
+        "net": "GND",
+        "x": 29.57499999999999,
+        "y": 10.114936999999983
+      },
+      {
+        "ref": "U4",
+        "number": "2",
+        "net": "/SEN2_INT1",
+        "x": 29.57499999999999,
+        "y": 10.514936999999989
+      },
+      {
+        "ref": "U4",
+        "number": "3",
+        "net": "/SEN2_INT2",
+        "x": 29.57499999999999,
+        "y": 10.914936999999995
+      },
+      {
+        "ref": "U4",
+        "number": "4",
+        "net": "Net-(U4-SDA)",
+        "x": 29.17500000000001,
+        "y": 10.914936999999995
+      },
+      {
+        "ref": "U4",
+        "number": "5",
+        "net": "Net-(U4-SCL)",
+        "x": 29.17500000000001,
+        "y": 10.514936999999989
+      },
+      {
+        "ref": "U4",
+        "number": "6",
+        "net": "/SEN2_VDD",
+        "x": 29.17500000000001,
+        "y": 10.114936999999983
+      },
+      {
+        "ref": "C8",
+        "number": "1",
+        "net": "GND",
+        "x": 9.72999999999999,
+        "y": 5.420670999999999
+      },
+      {
+        "ref": "C8",
+        "number": "2",
+        "net": "/PMOD_3V3",
+        "x": 9.72999999999999,
+        "y": 4.460670999999991
+      },
+      {
+        "ref": "R5",
+        "number": "1",
+        "net": "Net-(Q1-G2)",
+        "x": 16.80000000000001,
+        "y": 10.944999999999993
+      },
+      {
+        "ref": "R5",
+        "number": "2",
+        "net": "VCC",
+        "x": 16.80000000000001,
+        "y": 9.984999999999985
+      },
+      {
+        "ref": "R32",
+        "number": "1",
+        "net": "VCC",
+        "x": 28.86568600000001,
+        "y": 12.31486199999999
+      },
+      {
+        "ref": "R32",
+        "number": "2",
+        "net": "/SEN2_VDD",
+        "x": 29.82568599999999,
+        "y": 12.31486199999999
+      },
+      {
+        "ref": "R17",
+        "number": "1",
+        "net": "GND",
+        "x": 26.48999999999998,
+        "y": 13.86
+      },
+      {
+        "ref": "R17",
+        "number": "2",
+        "net": "/SEN1_A0",
+        "x": 25.53,
+        "y": 13.86
+      },
+      {
+        "ref": "R28",
+        "number": "1",
+        "net": "Net-(D2-A)",
+        "x": 5.909999999999997,
+        "y": 1.1199999999999903
+      },
+      {
+        "ref": "R28",
+        "number": "2",
+        "net": "/PMOD_3V3",
+        "x": 6.8700000000000045,
+        "y": 1.1199999999999903
+      },
+      {
+        "ref": "R25",
+        "number": "1",
+        "net": "Net-(Q3-G2)",
+        "x": 17.83499999999998,
+        "y": 17.87491999999999
+      },
+      {
+        "ref": "R25",
+        "number": "2",
+        "net": "/SCL_UP",
+        "x": 16.875,
+        "y": 17.87491999999999
+      },
+      {
+        "ref": "TP2",
+        "number": "1",
+        "net": "/SEN2_INT1",
+        "x": 31.93817100000001,
+        "y": 10.517800999999992
+      },
+      {
+        "ref": "Q3",
+        "number": "1",
+        "net": "Net-(Q3-S1)",
+        "x": 20.295999999999992,
+        "y": 17.233098
+      },
+      {
+        "ref": "Q3",
+        "number": "2",
+        "net": "Net-(Q3-G1)",
+        "x": 20.295999999999992,
+        "y": 17.733098
+      },
+      {
+        "ref": "Q3",
+        "number": "3",
+        "net": "/SCL",
+        "x": 20.295999999999992,
+        "y": 18.229097999999993
+      },
+      {
+        "ref": "Q3",
+        "number": "4",
+        "net": "Net-(Q3-S2)",
+        "x": 18.799999999999983,
+        "y": 18.229097999999993
+      },
+      {
+        "ref": "Q3",
+        "number": "5",
+        "net": "Net-(Q3-G2)",
+        "x": 18.799999999999983,
+        "y": 17.733098
+      },
+      {
+        "ref": "Q3",
+        "number": "6",
+        "net": "/SCL",
+        "x": 18.799999999999983,
+        "y": 17.233098
+      },
+      {
+        "ref": "R23",
+        "number": "1",
+        "net": "GND",
+        "x": 18.68936100000002,
+        "y": 16.032276999999993
+      },
+      {
+        "ref": "R23",
+        "number": "2",
+        "net": "Net-(Q3-S1)",
+        "x": 19.649361,
+        "y": 16.032276999999993
+      },
+      {
+        "ref": "R37",
+        "number": "1",
+        "net": "/SCL",
+        "x": 24.710000000000008,
+        "y": 7.844999999999999
+      },
+      {
+        "ref": "R37",
+        "number": "2",
+        "net": "Net-(U5-SCL)",
+        "x": 26.109999999999985,
+        "y": 7.844999999999999
+      },
+      {
+        "ref": "R38",
+        "number": "1",
+        "net": "/SEN2_INT2",
+        "x": 32.197013999999996,
+        "y": 12.274557999999999
+      },
+      {
+        "ref": "R38",
+        "number": "2",
+        "net": "/SEN2_VDD",
+        "x": 31.237014000000016,
+        "y": 12.274557999999999
+      },
+      {
+        "ref": "U3",
+        "number": "1",
+        "net": "/SDA_EN{slash}PULL",
+        "x": 11.044000000000011,
+        "y": 9.594198999999989
+      },
+      {
+        "ref": "U3",
+        "number": "2",
+        "net": "/SDA_IN{slash}PUSH",
+        "x": 11.794000000000011,
+        "y": 9.594198999999989
+      },
+      {
+        "ref": "U3",
+        "number": "3",
+        "net": "GND",
+        "x": 12.543000000000006,
+        "y": 9.594198999999989
+      },
+      {
+        "ref": "U3",
+        "number": "4",
+        "net": "/SDA",
+        "x": 12.543000000000006,
+        "y": 11.394198999999986
+      },
+      {
+        "ref": "U3",
+        "number": "5",
+        "net": "VCC",
+        "x": 11.044000000000011,
+        "y": 11.394198999999986
+      },
+      {
+        "ref": "U1",
+        "number": "1",
+        "net": "Net-(U1-SDA)",
+        "x": 26.481450999999993,
+        "y": 17.200722
+      },
+      {
+        "ref": "U1",
+        "number": "2",
+        "net": "Net-(U1-SCL)",
+        "x": 26.481450999999993,
+        "y": 16.551721999999998
+      },
+      {
+        "ref": "U1",
+        "number": "3",
+        "net": "/SEN1_~{ALERT}",
+        "x": 26.481450999999993,
+        "y": 15.900722000000002
+      },
+      {
+        "ref": "U1",
+        "number": "4",
+        "net": "GND",
+        "x": 26.481450999999993,
+        "y": 15.251722000000001
+      },
+      {
+        "ref": "U1",
+        "number": "5",
+        "net": "/SEN1_A2",
+        "x": 30.780451,
+        "y": 15.251722000000001
+      },
+      {
+        "ref": "U1",
+        "number": "6",
+        "net": "/SEN1_A1",
+        "x": 30.780451,
+        "y": 15.900722000000002
+      },
+      {
+        "ref": "U1",
+        "number": "7",
+        "net": "/SEN1_A0",
+        "x": 30.780451,
+        "y": 16.551721999999998
+      },
+      {
+        "ref": "U1",
+        "number": "8",
+        "net": "/SEN1_VCC",
+        "x": 30.780451,
+        "y": 17.200722
+      },
+      {
+        "ref": "R54",
+        "number": "1",
+        "net": "/PMOD_3V3",
+        "x": 15.000715000000014,
+        "y": 3.052892
+      },
+      {
+        "ref": "R54",
+        "number": "2",
+        "net": "VCC",
+        "x": 15.960714999999993,
+        "y": 3.052892
+      },
+      {
+        "ref": "C1",
+        "number": "1",
+        "net": "GND",
+        "x": 32.31999999999999,
+        "y": 16.25999999999999
+      },
+      {
+        "ref": "C1",
+        "number": "2",
+        "net": "/SEN1_VCC",
+        "x": 32.31999999999999,
+        "y": 17.22
+      },
+      {
+        "ref": "Q1",
+        "number": "1",
+        "net": "GND",
+        "x": 14.025000000000006,
+        "y": 12.969999999999985
+      },
+      {
+        "ref": "Q1",
+        "number": "2",
+        "net": "Net-(Q1-G1)",
+        "x": 14.025000000000006,
+        "y": 12.61999999999999
+      },
+      {
+        "ref": "Q1",
+        "number": "3",
+        "net": "/SDA",
+        "x": 14.025000000000006,
+        "y": 12.269999999999996
+      },
+      {
+        "ref": "Q1",
+        "number": "4",
+        "net": "Net-(Q1-S2)",
+        "x": 14.924999999999983,
+        "y": 12.269999999999996
+      },
+      {
+        "ref": "Q1",
+        "number": "5",
+        "net": "Net-(Q1-G2)",
+        "x": 14.924999999999983,
+        "y": 12.61999999999999
+      },
+      {
+        "ref": "Q1",
+        "number": "6",
+        "net": "/SDA",
+        "x": 14.924999999999983,
+        "y": 12.969999999999985
+      },
+      {
+        "ref": "R4",
+        "number": "1",
+        "net": "GND",
+        "x": 14.009999999999991,
+        "y": 18.75
+      },
+      {
+        "ref": "R4",
+        "number": "2",
+        "net": "Net-(Q2-G1)",
+        "x": 13.050000000000011,
+        "y": 18.75
+      },
+      {
+        "ref": "R11",
+        "number": "1",
+        "net": "Net-(Q4-S2)",
+        "x": 19.774999999999977,
+        "y": 13.944999999999993
+      },
+      {
+        "ref": "R11",
+        "number": "2",
+        "net": "VCC",
+        "x": 18.814999999999998,
+        "y": 13.944999999999993
+      },
+      {
+        "ref": "C3",
+        "number": "1",
+        "net": "GND",
+        "x": 9.673577000000023,
+        "y": 17.257109
+      },
+      {
+        "ref": "C3",
+        "number": "2",
+        "net": "VCC",
+        "x": 10.633577000000002,
+        "y": 17.257109
+      },
+      {
+        "ref": "C7",
+        "number": "1",
+        "net": "GND",
+        "x": 8.754329000000013,
+        "y": 2.309999999999988
+      },
+      {
+        "ref": "C7",
+        "number": "2",
+        "net": "/PMOD_3V3",
+        "x": 8.754329000000013,
+        "y": 3.269999999999996
+      },
+      {
+        "ref": "R56",
+        "number": "1",
+        "net": "Net-(U6-ADJ)",
+        "x": 11.843221999999997,
+        "y": 6.655042999999992
+      },
+      {
+        "ref": "R56",
+        "number": "2",
+        "net": "/LDO_OUTPUT",
+        "x": 11.843221999999997,
+        "y": 7.615043
+      },
+      {
+        "ref": "R35",
+        "number": "1",
+        "net": "VCC",
+        "x": 30.97,
+        "y": 7.689999999999998
+      },
+      {
+        "ref": "R35",
+        "number": "2",
+        "net": "/SEN3_VDD",
+        "x": 30.97,
+        "y": 6.72999999999999
+      },
+      {
+        "ref": "TP15",
+        "number": "1",
+        "net": "GND",
+        "x": 11.06285600000001,
+        "y": 1.6620109999999926
+      },
+      {
+        "ref": "TP12",
+        "number": "1",
+        "net": "/SCL_UP",
+        "x": 16.120518000000004,
+        "y": 1.6820479999999947
+      },
+      {
+        "ref": "ANONYMOUS_PAD_1",
+        "number": "1",
+        "net": "/SEN1_~{ALERT}",
+        "x": 25.989621,
+        "y": 19.069431999999992
+      },
+      {
+        "ref": "TP11",
+        "number": "1",
+        "net": "/SDA_UP",
+        "x": 13.575022999999987,
+        "y": 1.6500079999999997
+      },
+      {
+        "ref": "ANONYMOUS_PAD_2",
+        "number": "1",
+        "net": "/SEN2_INT1",
+        "x": 31.93817100000001,
+        "y": 10.517800999999992
+      },
+      {
+        "ref": "TP7",
+        "number": "1",
+        "net": "/SDA_IN{slash}PUSH",
+        "x": 21.212953999999996,
+        "y": 1.6760459999999995
+      },
+      {
+        "ref": "ANONYMOUS_PAD_3",
+        "number": "1",
+        "net": "/SDA_DOWN",
+        "x": 22.580000000000013,
+        "y": 9.849999999999994
+      },
+      {
+        "ref": "TP13",
+        "number": "1",
+        "net": "/PMOD_3V3",
+        "x": 8.542581000000013,
+        "y": 1.7000079999999969
+      },
+      {
+        "ref": "TP6",
+        "number": "1",
+        "net": "/SCL",
+        "x": 31.408499000000006,
+        "y": 1.6320479999999975
+      },
+      {
+        "ref": "TP14",
+        "number": "1",
+        "net": "/LDO_OUTPUT",
+        "x": 11.06285600000001,
+        "y": 6.3642699999999905
+      },
+      {
+        "ref": "TP10",
+        "number": "1",
+        "net": "/SCL_EN{slash}PULL",
+        "x": 23.769565,
+        "y": 1.6620109999999926
+      },
+      {
+        "ref": "TP9",
+        "number": "1",
+        "net": "/SDA_EN{slash}PULL",
+        "x": 18.73210900000001,
+        "y": 1.6320479999999975
+      },
+      {
+        "ref": "ANONYMOUS_PAD_4",
+        "number": "1",
+        "net": "/SCL_DOWN",
+        "x": 20.75,
+        "y": 13.969999999999999
+      },
+      {
+        "ref": "TP5",
+        "number": "1",
+        "net": "/SDA",
+        "x": 28.831313999999992,
+        "y": 1.6840329999999994
+      },
+      {
+        "ref": "TP8",
+        "number": "1",
+        "net": "/SCL_IN{slash}PUSH",
+        "x": 26.330414999999988,
+        "y": 1.6960369999999898
+      }
+    ],
+    "upstream": {
+      "repository": "https://github.com/antmicro/pmod-i3c-sensor-board",
+      "commit": "5ee5d34ff918422fe7af59f7ffdc9d4bdabf18a7",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "pmod-i3c-sensor-board.kicad_pcb",
+          "url": "https://raw.githubusercontent.com/antmicro/pmod-i3c-sensor-board/5ee5d34ff918422fe7af59f7ffdc9d4bdabf18a7/pmod-i3c-sensor-board.kicad_pcb",
+          "sha256": "46b3d94b4574a698f273c4324e7b5a5bcb1779663b037b6bdecfe43bc2017b74",
+          "bytes": 3092547
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/antmicro/pmod-i3c-sensor-board/5ee5d34ff918422fe7af59f7ffdc9d4bdabf18a7/LICENSE",
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+          "bytes": 11358
+        },
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/antmicro/pmod-i3c-sensor-board/5ee5d34ff918422fe7af59f7ffdc9d4bdabf18a7/README.md",
+          "sha256": "c5e79396c7e6568102ca057090f8c56f670768c5f999913c73c45e4134f292f3",
+          "bytes": 1553
+        }
+      ]
+    }
+  }
+}

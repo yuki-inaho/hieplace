@@ -1,0 +1,29 @@
+Using CPython 3.12.14 interpreter at: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12
+Creating virtual environment at: .venv
+Resolved 23 packages in 1ms
+   Building hieplace-repro @ file://<workspace>/tmp/clean_restore/hieplace_repro
+      Built hieplace-repro @ file://<workspace>/tmp/clean_restore/hieplace_repro
+Prepared 1 package in 20.54s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 19 packages in 471ms
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + fonttools==4.69.1
+ + hieplace-repro==0.1.0 (from file://<workspace>/tmp/clean_restore/hieplace_repro)
+ + iniconfig==2.3.1
+ + kiwisolver==1.5.1
+ + matplotlib==3.10.3
+ + maturin==1.8.6
+ + numpy==2.2.6
+ + packaging==26.4
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + pyparsing==3.3.3
+ + pytest==8.3.5
+ + python-dateutil==4.0.0
+ + ruff==0.11.13
+ + scipy==1.15.3
+ + tzdata==2026.6
+ + zstandard==0.23.0

@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_kicad (unittest.loader._FailedTest.test_kicad)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_kicad
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "<workspace>/tests/test_kicad.py", line 7, in <module>
+    from hieplace.kicad import load_board, parse_sexpr
+ModuleNotFoundError: No module named 'hieplace.kicad'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
